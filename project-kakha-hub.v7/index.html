@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Project Kakha | Farm Hub</title>
+<meta name="claude:search" content="Project Kakha Farm Hub is a one-page poultry management app for Heritage Highland Fowls. It tracks flocks and breeds, an age-based feeding guide, hydration and vaccine schedules, a caretaker daily log with egg counts, incubation batches with lockdown and hatch dates, feed stock and expenses with receipt photos, and a weight-based broiler feeding tracker. Green and gold theme, works offline." />
+<meta name="theme-color" content="#1e5b38" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="Project Kakha" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="icon" href="icons/icon-192.png" />
+<link rel="apple-touch-icon" href="icons/icon-192.png" />
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+<style>
+:root{--bg:#faf3e6;--card:#fff;--ink:#3b2a1d;--muted:#8a6f58;--green:#1e5b38;--gold:#e8a33d;--brown:#6b4226;--line:#eadcc3;--soft:#f1e3c8;--red:#c0392b;--th:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14100b;--card:#221a12;--ink:#f3e8d6;--muted:#b9a58c;--green:#4fa774;--line:#3b2e20;--soft:#33281b;--brown:#e8a33d;--th:#1a120a}}
+:root[data-theme="dark"]{--bg:#14100b;--card:#221a12;--ink:#f3e8d6;--muted:#b9a58c;--green:#4fa774;--line:#3b2e20;--soft:#33281b;--brown:#e8a33d;--th:#1a120a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 'Nunito',system-ui,sans-serif}
+h1,h2{font-family:'Playfair Display',Georgia,serif;margin:0}
+header{background:#1e5b38;color:#fff;padding:14px 14px 18px;text-align:center}
+header img{height:78px;width:auto;filter:drop-shadow(0 0 1px #000) drop-shadow(0 0 1.5px #000) drop-shadow(0 3px 5px rgba(0,0,0,.6))}header h1{font-size:26px;margin-top:6px;color:#e8a33d;letter-spacing:.5px}header p{margin:2px 0 0;color:#f6ead2;font-size:14px}
+main{max-width:980px;margin:0 auto;padding:14px 12px 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 2px 12px rgba(80,50,20,.1);padding:16px;margin-bottom:14px}
+h2{font-size:20px;color:var(--green);margin-bottom:10px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.bar select{flex:1 1 200px}
+label{display:block;font-weight:800;font-size:13px;margin:8px 0 3px;color:var(--muted)}
+input,select,textarea{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--gold)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.cols{display:grid;grid-template-columns:5fr 7fr;gap:14px}.cols2{display:grid;grid-template-columns:7fr 5fr;gap:14px}
+@media(max-width:760px){.cols,.cols2{grid-template-columns:1fr}}
+.btn{border:0;border-radius:30px;padding:10px 20px;font:inherit;font-weight:800;cursor:pointer;background:var(--gold);color:#2b1a0b}
+.btn.green{background:var(--green);color:#fff}.btn.ghost{background:none;border:2px solid var(--line);color:var(--ink)}.btn.sm{padding:5px 14px;font-size:14px}.btn.full{width:100%;margin-top:12px}
+.lnk{background:none;border:0;color:var(--muted);font:inherit;font-size:13px;cursor:pointer;padding:2px 6px}.lnk.sure{color:var(--red);font-weight:800}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:14px}
+.tile{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--green);border-radius:12px;padding:10px;text-align:center}
+.tile b{display:block;font-size:22px;color:var(--green);line-height:1.2}.tile small,.meta{color:var(--muted);font-size:13px}
+.badge{display:inline-block;padding:2px 10px;border-radius:20px;font-size:12px;font-weight:800;color:#fff}
+.st-ahead{background:#2e8b57}.st-on{background:#2f6fd6}.st-behind{background:#f0ad2c;color:#2b1a0b}.st-well{background:#c0392b}
+.advice{border-left:6px solid var(--gold)}.advice.success{border-left-color:#2e8b57}.advice.warning{border-left-color:#f0ad2c}.advice.info{border-left-color:#2f6fd6}.advice.primary{border-left-color:var(--green)}
+.row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;text-align:center;font-size:14px}
+th{background:var(--brown);color:var(--th);padding:7px 6px;white-space:nowrap}td{padding:7px 6px;border-top:1px solid var(--line)}
+
+td.l,th.l{text-align:left}tr.tot td{font-weight:800}.over{color:var(--red);font-weight:800}
+.checks{display:flex;flex-wrap:wrap;gap:8px}
+.ck{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:30px;padding:8px 14px;cursor:pointer;font-weight:600}
+.ck input{width:18px;height:18px;margin:0;accent-color:var(--green)}.ck.on span{text-decoration:line-through;color:var(--muted)}
+.item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--line);font-size:14px}
+svg{width:100%;height:auto}.gl{stroke:var(--line)}.ax{fill:var(--muted);font-size:11px}
+.ex{stroke:var(--gold);stroke-width:2.5;stroke-dasharray:6 4;fill:none}.ac{stroke:var(--green);stroke-width:3;fill:none}.pt{fill:var(--green)}
+.leg{font-size:13px;color:var(--muted)}.k{display:inline-block;width:18px;height:0;border-top:3px solid;vertical-align:middle;margin:0 4px 0 10px}.k.ex{border-color:var(--gold);border-top-style:dashed}.k.ac{border-color:var(--green)}
+.center{text-align:center;padding:24px}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--green);color:#fff;padding:10px 18px;border-radius:30px;font-weight:700;display:none;z-index:9;max-width:90%;text-align:center}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:0 14px 24px}
+.panel{display:none}.panel.on{display:block}
+main{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+#tabs{position:fixed;bottom:0;left:0;right:0;z-index:20;background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:center;gap:2px;padding:5px 4px calc(5px + env(safe-area-inset-bottom,0px))}
+#tabs button{flex:1;max-width:110px;background:none;border:0;border-radius:12px;padding:5px 0;color:var(--muted);font:inherit;font-size:10px;font-weight:800;cursor:pointer;display:flex;flex-direction:column;align-items:center}
+#tabs button span{font-size:21px}#tabs button.on{color:var(--gold);background:rgba(232,163,61,.15)}
+.pill{background:var(--green);color:#fff;border-radius:20px;padding:2px 12px;font-weight:800;font-size:13px;white-space:nowrap}
+.water{color:#0d6efd;font-weight:800}
+.al{border-left:5px solid var(--line);padding:8px 10px;border-radius:8px;background:var(--soft);margin-bottom:8px;font-size:14px}
+.al.success{border-color:#2e8b57}.al.danger{border-color:#c0392b}.al.warning{border-color:#f0ad2c}
+.box{background:var(--soft);border-radius:10px;padding:10px;margin-top:8px}
+.vac{font-size:13px;display:flex;justify-content:space-between;gap:8px;align-items:center;padding:3px 0}
+.ck2{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin-top:8px;font-weight:700;cursor:pointer;background:var(--card)}
+.ck2 input{width:20px;height:20px;margin:0;accent-color:var(--green)}
+.drop{display:flex;align-items:center;gap:12px;border:2px dashed var(--gold);border-radius:12px;padding:10px;cursor:pointer;background:var(--soft);color:var(--ink);font-weight:700;margin:0}
+.drop img{width:56px;height:56px;object-fit:cover;border-radius:8px;display:none}
+.thumb{width:48px;height:48px;border-radius:8px;object-fit:cover;background:var(--soft);cursor:zoom-in;flex:none}
+.tag{display:inline-block;padding:1px 9px;border-radius:20px;font-size:12px;font-weight:800;color:#fff;background:var(--brown)}
+.mt{margin-top:12px}.right{text-align:right}
+.big{font-size:30px;font-weight:800;color:var(--green)}
+#view{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;place-items:center;z-index:50;padding:16px}#view img{max-width:100%;max-height:100%;border-radius:10px}
+#toast{bottom:calc(80px + env(safe-area-inset-bottom,0px))}
+details.card.dy>summary{list-style:none;cursor:pointer}details.card.dy>summary::-webkit-details-marker{display:none}details.card.dy>summary .row::after{content:'▾';color:var(--muted)}details.card.dy[open]>summary .row::after{content:'▴'}
+details.box>summary{cursor:pointer;font-weight:800;font-size:16px;color:var(--green)}details.box[open]>summary{margin-bottom:6px}
+.btn.red{background:var(--red);color:#fff}.btn[disabled]{opacity:.4;cursor:not-allowed}
+.dlg{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;place-items:center;z-index:40;padding:16px}.dlg.open{display:grid}
+.dlg .pop{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;max-width:420px;width:100%;max-height:100%;overflow:auto;box-shadow:0 10px 40px rgba(0,0,0,.4)}
+.dlg .pop h2{color:var(--red)}.why{display:grid;gap:8px;margin-top:10px}.why .btn{text-align:left;border-radius:14px;padding:10px 14px}
+.delcard{border-left:6px solid var(--muted)}.delcard summary{cursor:pointer;margin-top:8px}
+</style>
+</head>
+<body>
+<header><img src="icons/logo.png" alt="Project Kakha" /><h1>Project Kakha</h1><p>Heritage Highland Fowls · Farm management</p></header>
+<main>
+  <section class="panel on" id="p-home">
+    <div id="homeBody"></div>
+    <div class="card"><h2>💾 Your data</h2><p class="meta">Everything is saved only on this device, inside this browser. Download a backup now and then, because clearing browser data erases it.</p>
+      <div class="bar"><button class="btn ghost sm" data-a="backup" type="button">Download backup</button><button class="btn ghost sm" data-a="restore" type="button">Restore backup</button><input id="rsf" type="file" accept="application/json,.json" hidden /></div></div>
+  </section>
+
+  <section class="panel" id="p-flocks">
+    <div class="bar"><button class="btn" data-a="af-toggle" type="button">🐔 + Add flock</button><button class="btn ghost" id="dlBtn" data-a="dl-toggle" type="button">🗂️ Deleted flocks (0)</button></div>
+    <div id="delList" style="display:none"></div>
+    <div class="card" id="afForm" style="display:none"><h2>Deploy a new flock</h2>
+      <div class="g2"><div><label for="afName">Flock name / batch ID</label><input id="afName" maxlength="60" /></div><div><label for="afBirds">Total birds</label><input id="afBirds" type="number" min="1" /></div>
+      <div><label for="afBreed">Breed type</label><select id="afBreed" class="brs"></select></div><div><label for="afHatch">Hatch date</label><input id="afHatch" type="date" /></div></div>
+      <div id="afMix" class="g2" style="display:none"><div><label for="afRoo">Sire / Rooster</label><select id="afRoo" class="brs"></select></div><div><label for="afHen">Dam / Hen</label><select id="afHen" class="brs"></select></div></div>
+      <div class="g2"><div><label for="afSrc">Source</label><select id="afSrc"><option>Hatched here</option><option>Bought</option><option>Gifted</option></select></div><div><label for="afFarm">Farm / seller (optional)</label><input id="afFarm" maxlength="60" /></div></div><div class="g2"><div><label for="afAge">Or approx. age (months)</label><input id="afAge" type="number" min="0" step="0.5" placeholder="overrides hatch date" /></div><div><label for="afPrice">Price paid, total ₱</label><input id="afPrice" type="number" min="0" step="0.01" /></div></div>
+      <button class="btn green full" data-a="af-save" type="button">Add flock</button></div>
+    <div id="flockList"></div>
+  </section>
+
+  <section class="panel" id="p-daily">
+    <div class="card"><div class="g2"><div><label for="dDate">Log date</label><input id="dDate" type="date" /></div><div class="meta" style="align-self:end">Tap a flock to read today’s instructions and log the work.</div></div></div>
+    <div id="dailyBody"></div>
+  </section>
+
+  <section class="panel" id="p-hatch">
+    <div class="bar"><button class="btn" data-a="ic-toggle" type="button">🥚 + New incubation</button></div>
+    <div class="card" id="icForm" style="display:none"><h2 id="icTitle">Start an incubation batch</h2>
+      <label for="icName">Batch identifier</label><input id="icName" maxlength="60" placeholder="e.g. June hatch, Test batch 1" />
+      <label for="icOrigin">Parent origin (genetics)</label><select id="icOrigin"></select>
+      <div id="icMix" class="g2" style="display:none"><div><label for="icRoo">Sire (Rooster)</label><select id="icRoo"></select></div><div><label for="icHen">Dam (Hen)</label><select id="icHen"></select></div></div>
+      <div class="g2"><div><label for="icEggs">Number of eggs</label><input id="icEggs" type="number" min="1" /></div><div><label for="icDate">Set date</label><input id="icDate" type="date" /></div></div>
+      <div class="meta" style="margin-top:6px">⚙️ Day 18 lockdown and Day 21 hatch dates are calculated for you.</div>
+      <div class="g2 mt"><button class="btn green" data-a="ic-save" type="button" id="icSave">Set eggs in incubator</button><button class="btn ghost" data-a="ic-cancel" type="button">Cancel</button></div></div>
+    <div id="hatchBody"></div>
+  </section>
+
+  <section class="panel" id="p-broilers">
+    <div class="bar"><select id="brSel" aria-label="Choose batch"></select><button class="btn" id="brNbToggle" type="button">+ New batch</button><button class="btn green" data-b="quick" type="button" title="Copies the last batch. Day 1 is today.">⚡ Quick start</button></div>
+    <div class="card" id="brNbForm" style="display:none"><h2>Start a broiler batch</h2>
+      <label for="brNName">Batch name</label><input id="brNName" maxlength="60" placeholder="e.g. December batch" />
+      <div class="g3"><div><label for="brNDate">Arrival date (Day 1)</label><input id="brNDate" type="date" /></div><div><label for="brNHeads">Head count</label><input id="brNHeads" type="number" min="1" /></div><div><label for="brNTarget">Target (g)</label><input id="brNTarget" type="number" min="500" value="2000" /></div></div>
+      <button class="btn green full" data-b="create" type="button">Start batch</button></div>
+    <div id="brApp"></div>
+  </section>
+
+  <section class="panel" id="p-med"><div class="card"><h2>🩺 Med Bay</h2><div class="meta">Birds isolated from their flock for treatment or quarantine. They are left out of the daily ration while here.</div></div><div id="medBody"></div></section>
+  <section class="panel" id="p-money">
+    <div class="card"><h2>🌾 Feed stock</h2><div class="meta" style="margin-bottom:6px">Restocking through a Feed expense adds to this. Daily logs take from it.</div><div id="stockBody"></div></div>
+    <div class="card"><h2 id="exTitle">Record an expense</h2>
+      <label for="exCat">Category</label><select id="exCat"></select>
+      <div id="exFeed" class="g2" style="display:none"><div><label for="exType">Feed formulation</label><select id="exType"></select></div><div><label for="exKg">Total weight (kg)</label><input id="exKg" type="number" step="0.01" min="0" /></div></div>
+      <div class="g2"><div><label for="exAmt">Amount (₱)</label><input id="exAmt" type="number" step="0.01" min="0" /></div><div><label for="exDate">Date paid</label><input id="exDate" type="date" /></div></div>
+      <label for="exDesc">Description / notes</label><input id="exDesc" maxlength="100" placeholder="e.g. 50 kg sack of Layex, Tepox 48" />
+      <label class="drop" for="exPhoto" style="margin-top:10px"><img id="exPrev" alt="" /><span><b id="exPhotoTxt">Tap to add a receipt photo (optional)</b></span></label><input id="exPhoto" type="file" accept="image/*" hidden />
+      <div class="g2 mt"><button class="btn green" data-a="ex-save" type="button" id="exSave">Save expense</button><button class="btn ghost" data-a="ex-cancel" type="button" id="exCancel" style="display:none">Cancel</button></div></div>
+    <div class="card"><h2>📈 Income and profit</h2><div id="incBody"></div><div class="g3 mt"><input id="inDesc" maxlength="80" placeholder="e.g. Egg sales" aria-label="Description" /><input id="inAmt" type="number" min="0" step="0.01" placeholder="₱" aria-label="Amount" /><input id="inDate" type="date" aria-label="Date" /></div><button class="btn sm full" data-a="in-add" type="button">Record income</button><div class="meta mt">Bird sales from Manage → Remove birds are added here automatically.</div></div>
+    <div class="card"><h2>💳 Expenses</h2><div class="g2"><select id="exMonth" aria-label="Month"></select><select id="exFilter" aria-label="Category"></select></div><div id="exBody"></div></div>
+  </section>
+</main>
+<nav id="tabs">
+  <button data-tab="home" class="on"><span>🏠</span>Home</button><button data-tab="flocks"><span>🐔</span>Flocks</button><button data-tab="med"><span>🩺</span>Med Bay</button><button data-tab="daily"><span>📋</span>Daily</button>
+  <button data-tab="hatch"><span>🥚</span>Hatchery</button><button data-tab="broilers"><span>🍗</span>Broilers</button><button data-tab="money"><span>💳</span>Money</button>
+</nav>
+<div id="dlg" class="dlg" role="dialog" aria-modal="true"><div class="pop" id="dlgBody"></div></div>
+<div id="view"><img alt="Receipt" /></div>
+<div id="toast"></div>
+
+<script>
+const BR=(()=>{
+const BENCH={7:180,12:350,14:430,21:830,28:1350,35:1950,42:2600},DAY1=42;
+const CUM={1:0,7:.16,14:.47,21:1.05,28:1.9,35:3,42:4.3}; /* kg of feed eaten per bird by day: edit to match your feed program */
+const WASTE=1.1,TRIG={Booster:['Starter',300],Starter:['Finisher',1000]},MIX={1:[75,25],2:[50,50],3:[25,75],4:[0,100]};
+const CHECK={d14_newspaper:'Day 14: Remove floor newspaper',d29_water:'Day 29+: Withdraw medicated water',fasting:'Pre-harvest: 6–8 hr feed fasting'};
+const CURVE=Object.assign({1:DAY1},BENCH),PH=['Booster','Starter','Finisher'];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const n0=n=>Number(n).toLocaleString('en-PH',{maximumFractionDigits:0}),n1=n=>Number(n).toLocaleString('en-PH',{minimumFractionDigits:1,maximumFractionDigits:1}),php=n=>'₱'+Number(n).toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2});
+const pad=n=>String(n).padStart(2,'0'),ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),today=()=>ymd(new Date());
+const U=s=>Date.parse(s+'T00:00:00Z'),dayNum=(a,d)=>Math.round((U(d)-U(a))/864e5)+1;
+const addD=(s,n)=>new Date(U(s)+n*864e5).toISOString().slice(0,10),md=s=>new Date(U(s)).toLocaleDateString('en-PH',{month:'short',day:'numeric',timeZone:'UTC'});
+function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display='none',2800)}
+function twoTap(b,label){b.classList.add('sure');b.textContent='Sure? Tap again';setTimeout(()=>{b.classList.remove('sure');b.textContent=label},3000)}
+
+/* ---- calculations (same rules as the PHP version) ---- */
+function interp(p,x){const k=Object.keys(p).map(Number).sort((a,b)=>a-b);if(x<=k[0])return p[k[0]];if(x>=k[k.length-1])return p[k[k.length-1]];
+  for(let i=1;i<k.length;i++)if(x<=k[i]){const a=k[i-1],b=k[i];return p[a]+(p[b]-p[a])*(x-a)/(b-a)}}
+const expected=d=>interp(CURVE,d),INV=Object.fromEntries(Object.entries(CURVE).map(([d,w])=>[w,+d])),dayForW=g=>interp(INV,g),cumKg=d=>interp(CUM,d);
+function status(avg,day){const e=expected(day),p=(avg-e)/e*100;
+  const [label,cls]=p>5?['AHEAD','st-ahead']:p>=-5?['ON-TARGET','st-on']:p>=-10?['BEHIND','st-behind']:['WELL BEHIND','st-well'];return{label,cls,pct:p,exp:e}}
+const parseW=s=>(String(s).match(/\d+(?:\.\d+)?/g)||[]).map(Number).filter(w=>w>0&&w<10000);
+function advice(b,w){
+  if(!w)return{tone:'secondary',title:'No weigh-ins yet',text:'Weigh a sample of birds (Day 7 is a good first check) to get feed recommendations.'};
+  const ph=b.phase,avg=w.avg,st=status(avg,w.day);
+  if(b.transTo){const step=Math.max(1,dayNum(b.transStart,today())),mx=MIX[Math.min(step,4)];
+    return{tone:'info',title:`Transition ${ph} → ${b.transTo} · Day ${Math.min(step,4)} of 4`,text:mx[0]>0?`Feed ${mx[0]}% ${ph} + ${mx[1]}% ${b.transTo} today.`:`Feed 100% ${b.transTo} today. The transition is complete.`,act:step>=4?'complete-trans':'',label:`Mark ${b.transTo} as the current feed`}}
+  if(TRIG[ph]){const[next,g]=TRIG[ph];
+    if(avg>=g)return{tone:'success',title:`Ready: ${ph} → ${next}`,text:`Average ${n0(avg)} g has reached ~${g} g. Start the 4-step mix today: Day 1 75/25, Day 2 50/50, Day 3 25/75, Day 4 100% ${next}.`,act:'start-trans',label:`Start ${ph} → ${next} mix today`};
+    const gap=n0(g-avg);
+    if(['BEHIND','WELL BEHIND'].includes(st.label))return{tone:'warning',title:`${st.label}: hold ${ph}`,text:`Average ${n0(avg)} g is ${Math.abs(st.pct).toFixed(1)}% below the benchmark and ${gap} g short of the ~${g} g trigger. Do not advance on age alone. Hold ${ph} for 2–4 extra days and re-weigh around ${md(addD(w.date,2))}–${md(addD(w.date,4))}.`};
+    return{tone:'primary',title:`Stay on ${ph}`,text:`${gap} g to go until the ~${g} g trigger for ${next}. Keep weighing every 3–4 days.`}}
+  const t=b.target;
+  if(avg>=t)return{tone:'success',title:'Target weight reached',text:`Average ${n0(avg)} g is at or above your ${n0(t)} g target. Plan the harvest and start the 6–8 hour feed fast before catching.`};
+  if(avg>=.9*t)return{tone:'warning',title:'Approaching harvest weight',text:`Average ${n0(avg)} g is within 10% of your ${n0(t)} g target. Re-weigh in 2–3 days and prepare the pre-harvest feed fast.`};
+  return{tone:'primary',title:'Stay on Finisher',text:`${n0(t-avg)} g to go until your ${n0(t)} g target.`}}
+function budget(b){const end=Math.ceil(dayForW(b.target)),d1=dayForW(300),d2=dayForW(1000),m=b.current*WASTE;
+  return{end,per:cumKg(end),total:m*cumKg(end),ph:{Booster:m*cumKg(d1),Starter:m*Math.max(0,cumKg(d2)-cumKg(d1)),Finisher:m*Math.max(0,cumKg(end)-cumKg(d2))}}}
+
+/* ---- storage ---- */
+let db=(()=>{try{const v=JSON.parse(localStorage.getItem('kakha:broilers'));if(v&&Array.isArray(v.batches))return v}catch(e){}return{batches:[],sel:null}})();
+const save=()=>{try{localStorage.setItem('kakha:broilers',JSON.stringify(db));return true}catch(e){toast('Could not save on this device.');return false}};
+const cur=()=>db.batches.find(b=>b.id===db.sel)||db.batches[0]||null;
+function newBatch(name,arrival,heads,target){const b={id:Date.now(),name,arrival,initial:heads,current:heads,target,status:'active',phase:'Booster',transTo:'',transStart:'',harvested:'',weighIns:[],feeds:[],checks:{}};db.batches.push(b);db.sel=b.id;save();return b}
+
+/* ---- chart (inline SVG, works offline) ---- */
+function chart(b){const W=620,H=290,L=46,R=12,T=10,B=30,dn=dayNum(b.arrival,today()),maxD=Math.max(42,dn,...b.weighIns.map(w=>w.day)),maxY=Math.max(2700,...b.weighIns.map(w=>w.avg*1.05));
+  const x=d=>L+(d-1)/(maxD-1)*(W-L-R),y=g=>H-B-g/maxY*(H-T-B);let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Actual versus expected average weight">`;
+  for(let g=0;g<=maxY;g+=500)s+=`<line x1="${L}" x2="${W-R}" y1="${y(g)}" y2="${y(g)}" class="gl"/><text x="${L-6}" y="${y(g)+4}" text-anchor="end" class="ax">${g}</text>`;
+  for(let d=7;d<=maxD;d+=7)s+=`<text x="${x(d)}" y="${H-10}" text-anchor="middle" class="ax">${d}</text>`;
+  const ex=[];for(let d=1;d<=maxD;d++)ex.push(x(d).toFixed(1)+','+y(expected(d)).toFixed(1));s+=`<polyline points="${ex.join(' ')}" class="ex"/>`;
+  if(b.weighIns.length)s+=`<polyline points="${b.weighIns.map(w=>x(w.day).toFixed(1)+','+y(w.avg).toFixed(1)).join(' ')}" class="ac"/>`+b.weighIns.map(w=>`<circle cx="${x(w.day).toFixed(1)}" cy="${y(w.avg).toFixed(1)}" r="4" class="pt"/>`).join('');
+  return s+`</svg><div class="leg"><span class="k ex"></span>Expected<span class="k ac"></span>Actual average (g) by day</div>`}
+
+/* ---- render ---- */
+function render(){
+  const list=[...db.batches].sort((a,b)=>(a.status==='active'?0:1)-(b.status==='active'?0:1)||b.arrival.localeCompare(a.arrival)),b=cur();
+  $('brSel').innerHTML=list.map(x=>`<option value="${x.id}" ${b&&x.id===b.id?'selected':''}>${esc(x.name)} (${x.status})</option>`).join('')||'<option>No batches yet</option>';
+  if(!b){$('brApp').innerHTML='<div class="card center"><h2>No broiler batch yet</h2><p class="meta">Tap “+ New batch” to start your first one from Day 1.</p></div>';return}
+  const last=b.weighIns[b.weighIns.length-1],dn=dayNum(b.arrival,today()),st=last?status(last.avg,last.day):null,ad=advice(b,last),bd=budget(b);
+  const spent=b.feeds.reduce((s,f)=>s+f.cost,0),logged=b.feeds.reduce((s,f)=>s+f.kg,0),perKg=logged>0?spent/logged:0,remain=Math.max(0,bd.total-logged),lost=b.initial?(100-b.current/b.initial*100):0;
+  const by={Booster:[0,0],Starter:[0,0],Finisher:[0,0]};b.feeds.forEach(f=>{by[f.phase][0]+=f.kg;by[f.phase][1]+=f.cost});
+  const due={d14_newspaper:dn>=14,d29_water:dn>=29,fasting:!!last&&last.avg>=.95*b.target},ro=b.status==='harvested';
+  const tile=(v,s)=>`<div class="tile"><b>${v}</b><small>${s}</small></div>`;
+  let h='<div class="tiles">'+tile('Day '+dn,`of ~${bd.end} to target · arrived ${md(b.arrival)}`)+tile(n0(b.current),`birds alive · ${lost.toFixed(1)}% lost`)
+   +tile(last?n0(last.avg)+' g':'–',st?`<span class="badge ${st.cls}">${st.label}</span> ${st.pct>=0?'+':''}${st.pct.toFixed(1)}%`:'latest avg weight')
+   +tile(b.phase,b.transTo?'mixing → '+b.transTo:'current feed')+tile(php(spent),'feed cost so far')+'</div>';
+  h+=`<div class="card advice ${ad.tone}"><div class="row"><div><h2 style="margin-bottom:4px">🌾 ${esc(ad.title)}</h2><div>${esc(ad.text)}</div></div>${ad.act?`<button class="btn green" data-b="${ad.act}" type="button">${esc(ad.label)}</button>`:''}</div></div>`;
+  h+=`<div class="cols"><div class="card"><h2>⚖️ Quick weigh-in</h2>${ro?'<p class="meta">This batch was harvested. Reopen it below, or start a new batch.</p>':`
+   <div class="g2"><div><label for="brWDate">Date</label><input id="brWDate" type="date" value="${today()}" /></div><div><label for="brWAlive">Birds alive</label><input id="brWAlive" type="number" min="1" max="${b.initial}" value="${b.current}" /></div></div>
+   <label for="brWWeights">Paste individual weights (g)</label><textarea id="brWWeights" rows="2" placeholder="215, 179, 193, 201 ..."></textarea>
+   <div class="meta">Average, min, max and laggards (under 80% of the average) are worked out for you.</div>
+   <div class="meta" style="text-align:center;margin:6px 0">or enter the numbers directly</div>
+   <div class="g3"><div><label for="brWAvg">Avg (g)</label><input id="brWAvg" type="number" step="0.1" /></div><div><label for="brWMin">Min (g)</label><input id="brWMin" type="number" step="0.1" /></div><div><label for="brWMax">Max (g)</label><input id="brWMax" type="number" step="0.1" /></div></div>
+   <label for="brWNotes">Notes (optional)</label><input id="brWNotes" maxlength="120" />
+   <button class="btn green full" data-b="weigh" type="button">Save weigh-in</button>`}</div>
+   <div class="card"><h2>📈 Actual vs expected weight</h2>${chart(b)}</div></div>`;
+  h+=`<div class="card"><h2>📋 Weigh-in log</h2><div class="tw"><table><thead><tr><th>Day</th><th>Date</th><th>Alive</th><th>Avg g</th><th>Min</th><th>Max</th><th>Laggards</th><th>Expected</th><th>Status</th><th class="l">Notes</th><th></th></tr></thead><tbody>`
+   +(b.weighIns.length?[...b.weighIns].reverse().map(w=>{const s=status(w.avg,w.day);return`<tr><td><b>${w.day}</b></td><td>${md(w.date)}</td><td>${w.alive}</td><td><b>${n0(w.avg)}</b></td><td>${w.min!=null?n0(w.min):'–'}</td><td>${w.max!=null?n0(w.max):'–'}</td><td>${w.weights?w.lag:'–'}</td><td>${n0(s.exp)}</td><td><span class="badge ${s.cls}">${s.label}</span> <small>${s.pct>=0?'+':''}${s.pct.toFixed(1)}%</small></td><td class="l meta">${esc(w.notes)}</td><td><button class="lnk" data-b="del-weigh" data-id="${w.id}" type="button">Delete</button></td></tr>`}).join(''):'<tr><td colspan="11" class="meta" style="padding:14px">No weigh-ins yet.</td></tr>')+'</tbody></table></div></div>';
+  h+=`<div class="cols2"><div class="card"><h2>🧮 Feed budget</h2><div class="meta" style="margin-bottom:6px">${n0(b.current)} birds × ${bd.per.toFixed(2)} kg × 1.10 · target ${n0(b.target)} g (~Day ${bd.end})</div><div class="tw"><table><thead><tr><th class="l">Phase</th><th>Budget kg</th><th>Logged kg</th><th>Left kg</th><th>Cost</th></tr></thead><tbody>`
+   +PH.map(p=>`<tr><td class="l"><b>${p}</b></td><td>${n1(bd.ph[p])}</td><td>${n1(by[p][0])}</td><td class="${by[p][0]>bd.ph[p]?'over':''}">${n1(Math.max(0,bd.ph[p]-by[p][0]))}</td><td>${php(by[p][1])}</td></tr>`).join('')
+   +`<tr class="tot"><td class="l">Total</td><td>${n1(bd.total)}</td><td>${n1(logged)}</td><td>${n1(remain)}</td><td>${php(spent)}</td></tr></tbody></table></div>`
+   +`<div class="meta" style="margin-top:6px">${perKg>0?`About ${php(remain*perKg)} more feed to buy at your average ${php(perKg)}/kg. `:''}The budget updates whenever birds alive changes.</div>`
+   +`<div class="g2" style="align-items:end;margin-top:8px"><div><label for="brHAlive">Birds alive now (mortality or culls)</label><input id="brHAlive" type="number" min="0" max="${b.initial}" value="${b.current}" /></div><button class="btn" data-b="upd-head" type="button">Update</button></div></div>`
+   +`<div class="card"><h2>🛒 Log a feed sack</h2><div class="g2"><div><label for="brFPh">Feed</label><select id="brFPh">${PH.map(p=>`<option ${p===b.phase?'selected':''}>${p}</option>`).join('')}</select></div><div><label for="brFDate">Date opened</label><input id="brFDate" type="date" value="${today()}" /></div>
+   <div><label for="brFKg">Weight (kg)</label><input id="brFKg" type="number" step="0.01" /></div><div><label for="brFCost">Cost (₱)</label><input id="brFCost" type="number" step="0.01" /></div></div>
+   <label for="brFNotes">Notes (optional)</label><input id="brFNotes" maxlength="120" /><button class="btn green full" data-b="feed-add" type="button">Add feed log</button>
+   <div style="margin-top:10px;max-height:190px;overflow:auto">${b.feeds.length?[...b.feeds].sort((x,y)=>y.date.localeCompare(x.date)||y.id-x.id).map(f=>`<div class="item"><span><b>${f.phase}</b> · ${md(f.date)} · ${n1(f.kg)} kg</span><span>${php(f.cost)} <button class="lnk" data-b="del-feed" data-id="${f.id}" type="button">Delete</button></span></div>`).join(''):'<div class="meta">No feed logged yet.</div>'}</div></div></div>`;
+  h+=`<div class="card"><h2>✅ Milestone checklist</h2><div class="checks">`+Object.entries(CHECK).map(([k,l])=>`<label class="ck ${b.checks[k]?'on':''}" style="margin:0"><input type="checkbox" data-b="check" data-key="${k}" ${b.checks[k]?'checked':''} /><span>${l}</span>${!b.checks[k]&&due[k]?'<span class="badge st-behind">due</span>':''}</label>`).join('')+'</div></div>';
+  h+=`<div class="card"><h2>⚙️ Batch settings</h2><div class="row"><div class="g2" style="align-items:end;flex:1 1 260px"><div><label for="brSPh">Set current feed manually</label><select id="brSPh">${PH.map(p=>`<option ${p===b.phase?'selected':''}>${p}</option>`).join('')}</select></div><button class="btn ghost" data-b="set-phase" type="button">Set</button></div><div>`
+   +(ro?'<button class="btn ghost" data-b="reopen" type="button">Reopen batch</button> ':'<button class="btn ghost" data-b="harvest" type="button">Mark as harvested</button> ')+'<button class="lnk" data-b="del-batch" type="button">Delete batch</button></div></div></div>';
+  $('brApp').innerHTML=h}
+
+/* ---- actions ---- */
+const ok=m=>{if(save()){render();toast(m)}};
+document.addEventListener('click',e=>{const t=e.target.closest('[data-b]');if(!t||t.type==='checkbox')return;const a=t.dataset.b,b=cur(),id=+t.dataset.id;
+  if(a==='create'){const name=$('brNName').value.trim(),date=$('brNDate').value,heads=parseInt($('brNHeads').value),tg=parseInt($('brNTarget').value)||2000;
+    if(!name||!date||!(heads>0))return toast('Please fill in the batch name, arrival date and head count.');newBatch(name,date,heads,tg);$('brNbForm').style.display='none';$('brNName').value='';$('brNHeads').value='';return ok('Batch started. Day 1 is '+md(date)+'.')}
+  if(a==='quick'){const l=db.batches.length?db.batches[db.batches.length-1]:null;newBatch('Batch '+new Date().toLocaleDateString('en-PH',{month:'short',day:'numeric',year:'numeric'}),today(),l?l.initial:100,l?l.target:2000);return ok('New batch started. Today is Day 1.')}
+  if(!b)return;
+  if(a==='weigh'){const date=$('brWDate').value;if(!date)return toast('Please choose a date.');const day=dayNum(b.arrival,date);if(day<1)return toast('That date is before the batch arrived.');
+    const ws=parseW($('brWWeights').value);let avg,min=null,max=null,lag=0;
+    if(ws.length){avg=+(ws.reduce((s,x)=>s+x,0)/ws.length).toFixed(1);min=Math.min(...ws);max=Math.max(...ws);lag=ws.filter(x=>x<.8*avg).length}
+    else{avg=parseFloat($('brWAvg').value)||0;min=parseFloat($('brWMin').value)||null;max=parseFloat($('brWMax').value)||null}
+    if(!(avg>0))return toast('Enter an average weight or paste the individual weights.');
+    const alive=Math.min(b.initial,parseInt($('brWAlive').value)||b.current);
+    b.weighIns.push({id:Date.now(),date,day,alive,avg,min,max,lag,weights:ws.length?ws:null,notes:$('brWNotes').value.trim()});
+    b.weighIns.sort((x,y)=>x.date.localeCompare(y.date)||x.id-y.id);b.current=alive;return ok('Day '+day+' weigh-in saved.')}
+  if(a==='del-weigh'){if(!t.classList.contains('sure'))return twoTap(t,'Delete');b.weighIns=b.weighIns.filter(w=>w.id!==id);return ok('Weigh-in removed.')}
+  if(a==='upd-head'){const n=parseInt($('brHAlive').value);if(!(n>=0&&n<=b.initial))return toast('Birds alive must be between 0 and '+b.initial+'.');b.current=n;return ok('Birds alive updated. Feed budget recalculated.')}
+  if(a==='feed-add'){const kg=parseFloat($('brFKg').value),cost=parseFloat($('brFCost').value),date=$('brFDate').value;if(!(kg>0)||!(cost>=0)||!date)return toast('Please enter the weight and cost.');
+    b.feeds.push({id:Date.now(),phase:$('brFPh').value,date,kg,cost,notes:$('brFNotes').value.trim()});return ok('Feed sack logged.')}
+  if(a==='del-feed'){if(!t.classList.contains('sure'))return twoTap(t,'Delete');b.feeds=b.feeds.filter(f=>f.id!==id);return ok('Feed log removed.')}
+  if(a==='start-trans'){const nx=TRIG[b.phase];if(!nx)return;b.transTo=nx[0];b.transStart=today();return ok('Transition to '+nx[0]+' started today (Day 1 of 4).')}
+  if(a==='complete-trans'){b.phase=b.transTo;b.transTo='';b.transStart='';return ok('Feed phase updated.')}
+  if(a==='set-phase'){b.phase=$('brSPh').value;b.transTo='';b.transStart='';return ok('Feed phase set to '+b.phase+'.')}
+  if(a==='harvest'){b.status='harvested';b.harvested=today();return ok('Batch marked as harvested.')}
+  if(a==='reopen'){b.status='active';b.harvested='';return ok('Batch reopened.')}
+  if(a==='del-batch'){if(!t.classList.contains('sure'))return twoTap(t,'Delete batch');db.batches=db.batches.filter(x=>x.id!==b.id);db.sel=null;return ok('Batch deleted.')}});
+document.addEventListener('change',e=>{if(e.target.dataset.b==='check'){const b=cur();b.checks[e.target.dataset.key]=e.target.checked;if(save())render()}});
+$('brSel').addEventListener('change',e=>{db.sel=+e.target.value;save();render()});
+$('brNbToggle').onclick=()=>{const f=$('brNbForm');f.style.display=f.style.display==='none'?'block':'none';$('brNDate').value=today();$('brNName').focus()};
+
+
+$('brNDate').value=today();render();
+return{render,get:()=>db,set:v=>{db=v;save();render()}};
+})();
+
+/* ===================== Project Kakha farm modules ===================== */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0'),today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const U=s=>Date.parse(s+'T00:00:00Z'),diff=(a,b)=>Math.round((U(b)-U(a))/864e5),addD=(s,n)=>new Date(U(s)+n*864e5).toISOString().slice(0,10);
+const md=s=>new Date(U(s)).toLocaleDateString('en-PH',{month:'short',day:'numeric',timeZone:'UTC'});
+const n0=n=>Number(n).toLocaleString('en-PH',{maximumFractionDigits:0}),kg1=n=>Number(n).toLocaleString('en-PH',{minimumFractionDigits:1,maximumFractionDigits:1});
+const peso=n=>'₱'+Number(n).toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2});
+function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display='none',2800)}
+function twoTap(b,label){b.classList.add('sure');b.textContent='Sure? Tap again';setTimeout(()=>{b.classList.remove('sure');b.textContent=label},3000)}
+const ld=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
+const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){toast('Could not save on this device.');return false}};
+const FT=['Integra 1000 (Chicks)','Integra 2000 (Grower)','Integra 3000 (Finisher)','Layex (Layers)'];
+const BREEDS=['Rhode Island Red (RIR)','Barred Plymouth Rock (BPR)','Pure Bisaya / Native','Mixed Breed'];
+const PARENT=['Rhode Island Red (Pure)','Barred Plymouth Rock (Pure)','Native / Bisaya (Pure)','Crossbreed','Unknown / Mixed Farm Eggs'];
+const SIRE=['RIR','BPR','Native','Mixed'],SIREFULL={RIR:BREEDS[0],BPR:BREEDS[1],Native:BREEDS[2],Mixed:'Mixed Breed'};
+const ECAT=['Feed','Vitamins','Medicine','Labor','Equipment','Birds','Others'];
+let F=Object.assign({flocks:[],logs:[],incs:[],stock:{},exp:[],deleted:[],inc:[],med:[],breeds:[]},ld('kakha:farm',{}));if(!Array.isArray(F.deleted))F.deleted=[];
+FT.forEach(t=>{if(typeof F.stock[t]!=='number')F.stock[t]=0});
+const NEW='<option value="__new">+ Add new breed…</option>',PURE=()=>BREEDS.filter(b=>b!=='Mixed Breed');
+function addBreed(n){if(!n||BREEDS.includes(n))return;BREEDS.splice(BREEDS.length-1,0,n);PARENT.splice(PARENT.indexOf('Crossbreed'),0,n+' (Pure)');SIRE.splice(SIRE.length-1,0,n);SIREFULL[n]=n}
+F.breeds.forEach(addBreed);
+/* sub-flocks: every flock has subs (one per breed) with sexed counts; birds = sum of subs */
+const subs=f=>{f.hist=f.hist||[];if(!f.subs)f.subs=[{id:1,breed:f.breed,roo:f.roo||'N/A',hen:f.hen||'N/A',birds:f.birds,m:0,f:0}];return f.subs};
+function sync(f){const s=subs(f);s.forEach(x=>{let e=x.m+x.f-x.birds;if(e>0){const a=Math.min(e,x.f);x.f-=a;x.m-=e-a}});const k=s.filter(x=>x.birds>0);if(k.length)f.subs=k;f.birds=f.subs.reduce((a,x)=>a+x.birds,0);f.breed=f.subs.length>1?'Multiple breeds':f.subs[0].breed;if(f.subs.length===1){f.roo=f.subs[0].roo;f.hen=f.subs[0].hen}}
+const sx=f=>{const s=subs(f),m=s.reduce((a,x)=>a+x.m,0),w=s.reduce((a,x)=>a+x.f,0);return{m,f:w,u:f.birds-m-w}};
+const H=(f,o)=>{subs(f);f.hist.push(Object.assign({id:Date.now()+f.hist.length,date:today()},o))};
+function take(s,n,sex){const av=sex==='m'?s.m:sex==='f'?s.f:s.birds-s.m-s.f;if(!(n>0)||n>av){toast('Only '+av+' '+(sex==='m'?'male':sex==='f'?'female':'unsexed')+' bird/s available in '+s.breed+'.');return false}s.birds-=n;if(sex==='m')s.m-=n;if(sex==='f')s.f-=n;return true}
+function put(f,breed,n,sex){const s=subs(f);let t=s.find(x=>x.breed===breed);if(!t){t={id:Math.max(0,...s.map(x=>x.id))+1,breed,roo:'N/A',hen:'N/A',birds:0,m:0,f:0};s.push(t)}t.birds+=n;if(sex==='m')t.m+=n;if(sex==='f')t.f+=n}
+/* feed: Layex is for hens' egg production, so from week 21 it is counted for hens and unsexed birds only; males get Integra 3000 at MALE_G g */
+const MALE_G=105;
+const OPD={};document.addEventListener('toggle',e=>{const k=e.target.dataset&&e.target.dataset.k;if(k)OPD[k]=e.target.open},true);
+/* feed: automatic age guide unless a feed type / grams per bird is set on the flock or on a sub-flock (sub-flock wins) */
+function rations(f){const a=ageInfo(f.hatch);if(a.days<0)return[];const w=Math.floor(a.days/7),g=guide(f.hatch,1),mp=new Map();
+  subs(f).forEach(s=>{const ov=s.feed&&(s.feed.type||s.feed.g!=null)?s.feed:f.feed||{},gr=w<21||!s.m?[[s.birds,g.type,g.per]]:[[s.birds-s.m,FT[3],120],[s.m,FT[2],MALE_G]];
+    gr.forEach(([n,t,p])=>{if(n<=0)return;t=ov.type||t;p=ov.g!=null?ov.g:p;const k=t+'|'+p,o=mp.get(k)||{type:t,n:0,per:p};o.n+=n;mp.set(k,o)})});
+  return[...mp.values()].map(o=>{const tot=o.n*o.per;return{type:o.type,n:o.n,per:o.per,tot,m:Math.floor(tot/2),a:Math.ceil(tot/2)}})}
+function feedBox(f){const id=f.id,s=subs(f),au=guide(f.hatch,1),cu=o=>o&&(o.type||o.g!=null),sel=v=>'<option value="auto">Automatic</option>'+FT.map(x=>`<option ${x===v?'selected':''}>${x}</option>`).join(''),
+  row=(lab,k,o)=>`<div class="item" style="display:block"><b>${lab}</b>${cu(o)?' <span class="tag">custom</span>':''}<div class="g2"><select id="ft${k}" aria-label="Feed type">${sel(o&&o.type)}</select><input id="fg${k}" type="number" min="0" step="1" value="${o&&o.g!=null?o.g:''}" placeholder="g/bird (auto ${au.per})" aria-label="Grams per bird" /></div></div>`;
+  return`<details class="box" data-k="${id}-fd" ${OPD[id+'-fd']?'open':''}><summary>🌾 Feed settings</summary><div class="meta">Leave Automatic and blank to follow the age guide (now ${au.type}, ${au.per} g per bird). A sub-flock setting beats the main flock setting, which beats the guide. Daily logs, stock and Home all use what is set here.</div>${row('Whole flock',id,f.feed)}${s.length>1?s.map(x=>row(esc(x.breed)+' ('+x.birds+')',id+'_'+x.id,x.feed)).join(''):''}<div class="g2 mt"><button class="btn sm green" data-a="fd-save" data-id="${id}" type="button">Save feed settings</button><button class="btn sm ghost" data-a="fd-reset" data-id="${id}" type="button">Back to automatic</button></div><div class="meta" style="margin-top:6px"><b>Rations now:</b> ${rations(f).map(r=>`${r.type} ${r.per} g × ${r.n}`).join(' · ')||'none yet'}</div></details>`}
+const refund=o=>(o.parts||(o.ft?[{ft:o.ft,ded:o.ded}]:[])).forEach(p=>F.stock[p.ft]+=p.ded);
+const mbN=f=>F.med.filter(e=>e.flockId===f.id&&e.st==='Active').reduce((a,e)=>a+e.n,0);
+const bk=f=>{const s=subs(f),x=sx(f),sxt=x.m+x.f?` · ♂ ${x.m} ♀ ${x.f}${x.u?' ?'+x.u:''}`:'';return(s.length>1?s.map(q=>esc(q.breed)+' '+q.birds).join(' · '):esc(f.breed)+(f.breed==='Mixed Breed'&&(f.roo||f.hen)?` (${esc(f.roo)} Roo × ${esc(f.hen)} Hen)`:''))+sxt+(f.src&&f.src!=='Hatched here'?' · '+esc(f.src)+(f.farm?' from '+esc(f.farm):''):'')};
+const saveF=()=>sv('kakha:farm',F);
+const OP={},LE={};let editInc=null,editExp=null,exPhoto='',SHOWDEL=false;
+
+/* ---- photos (expense receipts) live in IndexedDB ---- */
+const DBP=new Promise((res,rej)=>{try{const r=indexedDB.open('kakha',1);r.onupgradeneeded=()=>r.result.createObjectStore('photos');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}});
+DBP.catch(()=>{});
+const idb=(mode,fn)=>DBP.then(db=>new Promise((res,rej)=>{const t=db.transaction('photos',mode),q=fn(t.objectStore('photos'));t.oncomplete=()=>res(q&&q.result);t.onerror=()=>rej(t.error)}));
+const getPhoto=id=>idb('readonly',s=>s.get(id)).catch(()=>null);
+const hydrate=()=>document.querySelectorAll('img.thumb[data-pid]').forEach(im=>getPhoto(+im.dataset.pid).then(u=>{if(u)im.src=u}));
+
+/* ---- same rules as helpers.php ---- */
+function ageInfo(h,ref){const t=ref||today();if(U(h)>U(t))return{days:-1,text:'Not hatched yet'};const days=diff(h,t);
+  if(days<7)return{days,text:days+' day/s'};if(days<30)return{days,text:Math.floor(days/7)+' week/s'};
+  const a=h.split('-').map(Number),b=t.split('-').map(Number);let m=(b[0]-a[0])*12+(b[1]-a[1]),d=b[2]-a[2];
+  if(d<0){m--;d+=new Date(Date.UTC(b[0],b[1]-1,0)).getUTCDate()}return{days,text:m+' month/s, '+Math.floor(d/7)+' week/s'}}
+function guide(h,n){const a=ageInfo(h);if(a.days<0)return{type:'N/A',m:0,a:0,tot:0,per:0};const w=Math.floor(a.days/7);let t,g;
+  if(w<4){t=FT[0];g=[10,15,20,25][w]}else if(w<=12){t=FT[1];g=w<=5?30:w<=7?35:w<=9?40:w<=11?45:50}
+  else if(w<=20){t=FT[2];g=w<=14?55:w<=16?70:w<=18?90:105}else{t=FT[3];g=120}
+  const tot=n*g;return{type:t,m:Math.floor(tot/2),a:Math.ceil(tot/2),tot,per:g}}
+const DOW=['sun','mon','tue','wed','thu','fri','sat'];
+function waterToday(f){const age=ageInfo(f.hatch).days,dow=DOW[new Date().getDay()];
+  for(const l of f.liquids||[]){const r=l.range.trim().toLowerCase(),nm=(r.match(/sun|mon|tue|wed|thu|fri|sat/g)||[]);
+    if(nm.length){if(nm.length>=2&&/[-–]/.test(r)){const s=DOW.indexOf(nm[0]),e=DOW.indexOf(nm[1]);for(let k=0;k<7;k++){const d=(s+k)%7;if(DOW[d]===dow)return l.name;if(d===e)break}}else if(nm.includes(dow))return l.name;continue}
+    if(r.includes('-')){const p=r.split('-');if(age>=(parseInt(p[0])||0)&&age<=(parseInt(p[1])||0))return l.name}else if(parseInt(r)===age)return l.name}
+  return'Plain Water'}
+const actFlocks=()=>F.flocks.filter(f=>f.status==='Active');
+const logOf=(fid,date)=>F.logs.find(l=>l.flockId===fid&&l.date===date);
+const opts=(a,sel)=>a.map(x=>`<option ${x===sel?'selected':''}>${esc(x)}</option>`).join('');
+
+/* ---- HOME ---- */
+function home(){
+  const act=actFlocks(),t=today(),by={};FT.forEach(x=>by[x]=0);let daily=0;
+  act.forEach(f=>rations(f).forEach(r=>{daily+=r.tot;by[r.type]+=r.tot}));
+  const eggs=F.logs.filter(l=>l.date===t).reduce((s,l)=>s+l.eggs,0),mon=t.slice(0,7),spent=F.exp.filter(e=>e.date.slice(0,7)===mon).reduce((s,e)=>s+e.amount,0);
+  const tile=(v,s)=>`<div class="tile"><b>${v}</b><small>${s}</small></div>`,A=[];
+  F.incs.filter(i=>i.status==='Incubating').sort((a,b)=>a.hatch.localeCompare(b.hatch)).forEach(i=>{const tl=diff(t,i.lockdown),th=diff(t,i.hatch),n=`<b>${esc(i.name)}</b>`;
+    A.push(th<=0?['success',`🐣 ${n}: hatching now. Prepare the brooder and check hydration.`]:tl<=0?['danger',`🚫 ${n}: LOCKDOWN. Stop turning eggs and raise humidity to 65–70%.`]:tl<=3?['warning',`⏳ ${n}: lockdown in ${tl} day/s.`]:['',`🔄 ${n}: normal turning. ${th} day/s to hatch.`])});
+  act.forEach(f=>(f.vaccines||[]).filter(v=>v.status==='Pending').forEach(v=>{const d=diff(t,v.date);if(d<=7)A.push([d<0?'danger':d===0?'warning':'',`💉 <b>${esc(f.name)}</b>: ${esc(v.name)} ${d<0?'was due '+md(v.date):d===0?'is due today':'on '+md(v.date)}.`])}));
+  F.med.filter(e=>e.st==='Active').forEach(e=>{const d=diff(e.on,t);A.push([d>=7?'danger':'warning',`🩺 <b>${esc(e.fname)}</b>: ${e.n} bird/s in Med Bay for ${d} day/s (${esc(e.why)}).`])});const un=act.filter(f=>!logOf(f.id,t));if(un.length)A.push(['warning',`📋 No log yet today: ${un.map(f=>esc(f.name)).join(', ')}.`]);
+  FT.forEach(x=>{if(by[x]>0&&F.stock[x]*1000<by[x]*7)A.push(['danger',`🌾 Low stock: <b>${x}</b> has ${kg1(F.stock[x])} kg, under a week of feed.`])});
+  let h='<div class="tiles">'+tile(act.length,'active flocks')+tile(n0(act.reduce((s,f)=>s+f.birds,0)),'birds')+tile(eggs,'eggs today')+tile(peso(spent),'spent this month')+'</div>';
+  h+=`<div class="card"><h2>🔔 Today’s alerts</h2>${A.length?A.map(a=>`<div class="al ${a[0]}">${a[1]}</div>`).join(''):'<div class="meta">Nothing needs attention right now.</div>'}</div>`;
+  h+=`<div class="card"><h2>🌾 Feed demand and runway</h2><div class="meta" style="margin-bottom:6px">All active flocks use about <b>${kg1(daily/1000)} kg</b> a day · ${kg1(daily*7/1000)} kg a week · ${kg1(daily*30/1000)} kg a month.</div><div class="tw"><table><thead><tr><th class="l">Feed</th><th>Stock kg</th><th>Need/day kg</th><th>Days left</th></tr></thead><tbody>`
+   +FT.map(x=>{const d=by[x]/1000,left=d>0?F.stock[x]/d:null;return`<tr><td class="l"><b>${x}</b></td><td>${kg1(F.stock[x])}</td><td>${d>0?kg1(d):'–'}</td><td class="${left!==null&&left<7?'over':''}">${left!==null?n0(left):'–'}</td></tr>`}).join('')+'</tbody></table></div></div>';
+  $('homeBody').innerHTML=h}
+
+/* ---- FLOCKS ---- */
+function flockCard(f){
+  const a=ageInfo(f.hatch),g=guide(f.hatch,f.birds),w=waterToday(f),vs=(f.vaccines||[]).slice().sort((x,y)=>(x.status==='Pending'?0:1)-(y.status==='Pending'?0:1)||x.date.localeCompare(y.date)),id=f.id,mixed=f.breed==='Mixed Breed';
+  let h=`<div class="card"><div class="row"><h2 style="margin:0">${esc(f.name)}</h2><span class="pill">${n0(f.birds)} birds${mbN(f)?` + ${mbN(f)} in Med Bay`:''}</span></div>
+   <div class="meta">${bk(f)} · Age <b>${a.text}</b></div>
+   <div>${rations(f).map((r,_,z)=>`🌾 ${r.type}${z.length>1?` (${r.n} birds)`:''} · AM ${n0(r.m)} g · PM ${n0(r.a)} g <span class="meta">(${r.per} g per bird)</span>`).join('<br>')}</div><div class="water">💧 Water Today: ${esc(w)}</div>`;
+  h+=`<div class="bar" style="margin:10px 0 0"><button class="btn ghost sm" data-a="fl-open" data-k="m${id}" type="button">⚙️ Manage</button><button class="btn ghost sm" data-a="fl-open" data-k="v${id}" type="button">💉 Vaccines (${vs.filter(v=>v.status==='Pending').length})</button></div>`;
+  if(OP['m'+id])h+=`<div class="box"><div class="g2"><div><label>Name</label><input id="fn${id}" value="${esc(f.name)}" /></div><div><label>Total birds</label><input id="fb${id}" type="number" min="0" value="${f.birds}" /></div>
+   <div><label>Breed</label><select id="fr${id}" class="brs">${opts(BREEDS,f.breed)+NEW}</select></div><div><label>Hatch date</label><input id="fh${id}" type="date" value="${f.hatch}" /></div>
+   <div><label>Sire / Rooster</label><select id="fo${id}" class="brs">${opts(PURE(),f.roo)+NEW}</select></div><div><label>Dam / Hen</label><select id="fe${id}" class="brs">${opts(PURE(),f.hen)+NEW}</select></div></div>
+   <label>Status</label><select id="fs${id}">${opts(['Active','Sold/Disposed','Archived'],f.status)}</select>
+   <div class="g2 mt"><button class="btn green" data-a="fl-save" data-id="${id}" type="button">Save changes</button><button class="btn ghost" data-a="fl-del" data-id="${id}" type="button">Delete flock</button></div>
+   <h2 style="margin-top:14px;font-size:17px">💧 Liquid protocols</h2>${(f.liquids||[]).length?f.liquids.map(l=>`<div class="vac"><span>🗓️ <b>${esc(l.range)}</b>: ${esc(l.name)}</span><button class="lnk" data-a="lq-del" data-id="${id}" data-x="${l.id}" type="button">Delete</button></div>`).join(''):'<div class="meta">None yet. Defaulting to plain water.</div>'}
+   <div class="g2 mt"><input id="lr${id}" placeholder="Day range: 1-7, 5, or Mon-Wed" aria-label="Day range" /><input id="ln${id}" placeholder="e.g. Vitamins" aria-label="Liquid" /></div><button class="btn sm full" data-a="lq-add" data-id="${id}" type="button">Add liquid entry</button></div>`;
+  if(OP['m'+id])h+=mgExtra(f);
+  if(OP['v'+id])h+=`<div class="box"><h2 style="font-size:17px">⏰ Vaccine alarms</h2>${vs.length?vs.map(v=>`<div class="vac"><span>${v.status==='Pending'?'⏳':'✅'} <b>${esc(v.name)}</b> · ${md(v.date)}</span><span><button class="lnk" data-a="vc-done" data-id="${id}" data-x="${v.id}" type="button">${v.status==='Pending'?'Mark given':'Undo'}</button><button class="lnk" data-a="vc-del" data-id="${id}" data-x="${v.id}" type="button">Delete</button></span></div>`).join(''):'<div class="meta">No vaccines scheduled.</div>'}
+   <div class="g2 mt"><input id="vn${id}" placeholder="e.g. Lasota, Gumboro" aria-label="Vaccine" /><input id="vd${id}" type="date" aria-label="Target date" /></div><button class="btn sm full" data-a="vc-add" data-id="${id}" type="button">Set vaccine alarm</button></div>`;
+  return h+'</div>'}
+function flocks0(){const a=actFlocks(),o=F.flocks.filter(f=>f.status!=='Active');
+  $('flockList').innerHTML=(a.length?a.map(flockCard).join(''):'<div class="card center meta">No active flocks yet. Tap “Add flock”.</div>')+(o.length?`<details class="card"><summary><b>Inactive flocks (${o.length})</b></summary>${o.map(flockCard).join('')}</details>`:'')}
+
+const REASONS=[['culled','✂️','Culled','Removed weak, sick or unproductive birds'],['sold','💰','Sold','Sold to a buyer'],['wipeout','🦠','Wiped out by disease','Whole flock lost to a viral outbreak'],['butchered','🍗','Butchered for own use','Eaten or processed for the family']];
+const fdate=s=>new Date(U(s)).toLocaleDateString('en-PH',{year:'numeric',month:'short',day:'numeric',timeZone:'UTC'});
+function delCard(d){const f=d.flock,L=(d.logs||[]).slice().sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id),r=REASONS.find(x=>x[0]===d.reason)||['','🗂️','Removed',''],
+    eggs=L.reduce((s,l)=>s+(l.eggs||0),0),feed=L.reduce((s,l)=>s+(l.mg||0)+(l.ag||0),0)/1000,vs=f.vaccines||[],lq=f.liquids||[],mixed=f.breed==='Mixed Breed',tile=(v,s)=>`<div class="tile"><b>${v}</b><small>${s}</small></div>`;
+  return`<div class="card delcard"><div class="row"><h2 style="margin:0;color:var(--ink)">${esc(f.name)}</h2><span class="pill" style="background:var(--muted)">${r[1]} ${r[2]}</span></div>
+   <div class="meta">${esc(f.breed)}${mixed&&(f.roo||f.hen)?` (${esc(f.roo)} Roo × ${esc(f.hen)} Hen)`:''} · ${n0(f.birds)} birds · hatched ${fdate(f.hatch)}</div>
+   <div class="meta">Deleted ${fdate(d.on)} · age then: <b>${ageInfo(f.hatch,d.on).text}</b> · status before deleting: ${esc(f.status)}</div>
+   <div class="tiles" style="margin-top:8px">${tile(L.length,'daily logs')}${tile(n0(eggs),'eggs logged')}${tile(kg1(feed)+' kg','feed given')}</div>
+   <details><summary><b>Daily logs (${L.length})</b></summary>${L.length?`<div class="tw"><table><thead><tr><th class="l">Date</th><th>AM</th><th>PM</th><th>Hydration</th><th>Eggs</th><th class="l">Remarks</th></tr></thead><tbody>${L.map(l=>`<tr><td class="l">${fdate(l.date)}</td><td>${l.m?'✓':'–'}</td><td>${l.a?'✓':'–'}</td><td>${l.water?'✓':'–'}</td><td>${l.eggs||0}</td><td class="l">${esc(l.remarks||'')}</td></tr>`).join('')}</tbody></table></div>`:'<div class="meta">No logs were recorded for this flock.</div>'}</details>
+   <details><summary><b>Liquid protocols and vaccines</b></summary>${lq.length?lq.map(l=>`<div class="vac"><span>🗓️ <b>${esc(l.range)}</b>: ${esc(l.name)}</span></div>`).join(''):'<div class="meta">No liquid protocols.</div>'}${vs.length?vs.map(v=>`<div class="vac"><span>${v.status==='Pending'?'⏳':'✅'} <b>${esc(v.name)}</b> · ${fdate(v.date)}</span><span class="meta">${esc(v.status)}</span></div>`).join(''):'<div class="meta">No vaccines scheduled.</div>'}</details><details><summary><b>History (${(f.hist||[]).length})</b></summary>${histHtml(f)}</details></div>`}
+function flocks(){flocks0();const d=F.deleted.slice().sort((a,b)=>b.on.localeCompare(a.on)||b.id-a.id);
+  $('dlBtn').textContent='🗂️ Deleted flocks ('+d.length+')';$('delList').style.display=SHOWDEL?'block':'none';
+  $('delList').innerHTML=SHOWDEL?'<h2 style="font-size:18px">Deleted flocks</h2>'+(d.length?d.map(delCard).join(''):'<div class="card center meta">No deleted flocks yet.</div>'):''}
+
+/* ---- delete flow: type YES, then pick a reason ---- */
+let DLG=null;
+function dlgOpen(id){if(!F.flocks.some(z=>z.id===id))return;DLG={id,step:1};dlgDraw();$('dlg').classList.add('open');setTimeout(()=>{const i=$('dlgYes');if(i)i.focus()},40)}
+function dlgClose(){DLG=null;$('dlg').classList.remove('open');$('dlgBody').innerHTML=''}
+function dlgDraw(){if(DLG&&DLG.step==='nb'){$('dlgBody').innerHTML=`<h2 style="color:var(--ink)">New breed</h2><label for="nbName">Breed name</label><input id="nbName" maxlength="40" /><div class="g2 mt"><button class="btn ghost" data-a="nb-no" type="button">Cancel</button><button class="btn green" data-a="nb-ok" type="button">Add breed</button></div>`;setTimeout(()=>{const i=$('nbName');if(i)i.focus()},40);return}const f=DLG&&F.flocks.find(z=>z.id===DLG.id);if(!f)return dlgClose();
+  $('dlgBody').innerHTML=DLG.step===1?`<h2>Delete this flock?</h2><p>You are about to delete <b>${esc(f.name)}</b> (${n0(f.birds)} birds). It will leave your active flocks, daily logs and feed counts. Its details stay saved under “Deleted flocks”.</p><label for="dlgYes">Type <b>yes</b> to continue</label><input id="dlgYes" autocomplete="off" autocapitalize="off" spellcheck="false" /><div class="g2 mt"><button class="btn ghost" data-a="dlg-no" type="button">No, cancel</button><button class="btn red" id="dlgGo" data-a="dlg-yes" type="button" disabled>Continue</button></div>`
+   :`<h2>What happened to ${esc(f.name)}?</h2><p class="meta">Pick the reason so your records stay accurate. Nothing is deleted until you choose.</p><div class="why">${REASONS.map(r=>`<button class="btn ghost" data-a="dlg-why" data-r="${r[0]}" type="button">${r[1]} <b>${r[2]}</b><br><span class="meta">${r[3]}</span></button>`).join('')}</div><div class="mt"><button class="lnk" data-a="dlg-no" type="button">Cancel, keep the flock</button></div>`}
+function dlgFinish(r){const f=DLG&&F.flocks.find(z=>z.id===DLG.id);if(!f||!REASONS.some(x=>x[0]===r))return dlgClose();
+  const clone=o=>JSON.parse(JSON.stringify(o));
+  const mdl=F.med.filter(e=>e.flockId===f.id);mdl.forEach(e=>{if(e.st==='Active'){e.st='Closed with flock';e.end=today()}});F.deleted.push({id:Date.now(),flock:clone(f),logs:clone(F.logs.filter(l=>l.flockId===f.id)),med:clone(mdl),reason:r,on:today()});
+  F.flocks=F.flocks.filter(z=>z.id!==f.id);F.logs=F.logs.filter(l=>l.flockId!==f.id);dlgClose();SHOWDEL=true;done('Flock deleted. Find it under Deleted flocks.')}
+document.addEventListener('input',e=>{if(e.target.id==='dlgYes'){$('dlgGo').disabled=e.target.value.trim().toLowerCase()!=='yes'}});
+document.addEventListener('keydown',e=>{if(!DLG)return;if(e.key==='Escape')dlgClose();else if(e.key==='Enter'&&DLG.step===1&&e.target.id==='dlgYes'&&e.target.value.trim().toLowerCase()==='yes'){DLG.step=2;dlgDraw()}});
+$('dlg').addEventListener('click',e=>{if(e.target.id==='dlg')dlgClose()});
+
+const SEXO='<option value="u">Unsexed</option><option value="m">Male ♂</option><option value="f">Female ♀</option>';
+function histHtml(f){return(f.hist||[]).slice().reverse().slice(0,40).map(h=>`<div class="vac"><span>${fdate(h.date)} · <b>${esc(h.type)}</b> ${h.n?h.n+' ':''}${esc(h.breed||'')}${h.sex&&h.sex!=='u'?' ('+(h.sex==='m'?'♂':'♀')+')':''}${h.amt?' · '+peso(h.amt):''}${h.note?'<br><span class="meta">'+esc(h.note)+'</span>':''}</span></div>`).join('')||'<div class="meta">No history yet.</div>'}
+function mgExtra(f){const id=f.id,s=subs(f),X=sx(f),so=s.map(x=>`<option value="${x.id}">${esc(x.breed)} (${x.birds})</option>`).join('');
+  return`<details class="box" data-k="${id}-sx" ${OPD[id+'-sx']?'open':''}><summary>🐥 Breeds and sexing</summary><div class="meta">${f.birds} in pen · ♂ ${X.m} cockerels/roosters · ♀ ${X.f} pullets/hens · ${X.u} unsexed${X.m?` · 1 male per ${(X.f/X.m).toFixed(1)} females`:''}</div>
+   ${s.map(x=>`<div class="item"><span><b>${esc(x.breed)}</b><br><span class="meta">${x.birds} birds${x.roo&&x.roo!=='N/A'?' · '+esc(x.roo)+' × '+esc(x.hen):''}</span></span><span class="g3" style="width:64%"><input id="sm${id}_${x.id}" type="number" min="0" value="${x.m}" aria-label="Males" placeholder="♂" /><input id="sf${id}_${x.id}" type="number" min="0" value="${x.f}" aria-label="Females" placeholder="♀" /><button class="btn sm ghost" data-a="sx-save" data-id="${id}" data-x="${x.id}" type="button">Save</button></span></div>`).join('')}
+   <div class="meta">Enter ♂ and ♀ counts per breed. From week 21, Layex (for egg-laying hens) is counted for hens and unsexed birds only; males get Integra 3000.</div>
+   <label>Split birds into another breed (e.g. once breeds show)</label><div class="g3"><select id="sp${id}">${so}</select><input id="spn${id}" type="number" min="1" placeholder="How many" /><select id="spx${id}">${SEXO}</select></div><select id="spb${id}" class="brs mt">${opts(BREEDS.filter(b=>b!=='Mixed Breed'||1),'')+NEW}</select><button class="btn sm full" data-a="sp-go" data-id="${id}" type="button">Move to that breed</button></details>
+  ${feedBox(f)}
+  <details class="box" data-k="${id}-rm" ${OPD[id+'-rm']?'open':''}><summary>📤 Remove birds</summary><div class="g3"><select id="rs${id}">${so}</select><input id="rn${id}" type="number" min="1" placeholder="How many" /><select id="rx${id}">${SEXO}</select></div>
+   <div class="g2"><select id="rw${id}"><option>Sold</option><option>Culled</option><option>Died</option><option>Butchered for own use</option><option>Disease loss</option></select><input id="rd${id}" type="date" value="${today()}" aria-label="Date" /></div>
+   <div class="g2"><input id="rp${id}" type="number" min="0" step="0.01" placeholder="Sale price, total ₱" /><input id="rb${id}" maxlength="60" placeholder="Buyer (optional)" /></div><button class="btn sm full" data-a="rm-go" data-id="${id}" type="button">Remove from flock</button><div class="meta">Sold birds with a price are added to Money → Income.</div></details>
+  <details class="box" data-k="${id}-mb" ${OPD[id+'-mb']?'open':''}><summary>🩺 Move to Med Bay</summary><div class="g3"><select id="ms${id}">${so}</select><input id="mq${id}" type="number" min="1" placeholder="How many" /><select id="mx${id}">${SEXO}</select></div><input id="mw${id}" maxlength="120" placeholder="Symptoms / reason" class="mt" /><button class="btn sm full" data-a="mb-go" data-id="${id}" type="button">Isolate in Med Bay</button></details>
+  <details class="box" data-k="${id}-hi" ${OPD[id+'-hi']?'open':''}><summary>Flock history (${f.hist.length})</summary>${histHtml(f)}</details>`}
+function med(){const A=F.med.filter(e=>e.st==='Active'),C=F.med.filter(e=>e.st!=='Active').sort((a,b)=>b.end.localeCompare(a.end)),t=today(),sxl=e=>e.sex==='m'?' · ♂ male':e.sex==='f'?' · ♀ female':'';
+  $('medBody').innerHTML=(A.length?A.map(e=>`<div class="card"><div class="row"><h2 style="margin:0;font-size:18px">${esc(e.fname)}</h2><span class="pill" style="background:var(--red)">${e.n} bird/s</span></div><div class="meta">${esc(e.breed)}${sxl(e)} · since ${fdate(e.on)} (${diff(e.on,t)} day/s)</div><div><b>Why:</b> ${esc(e.why)}</div>${e.notes.map(n=>`<div class="vac"><span>📝 ${fdate(n.d)}: ${esc(n.t)}</span></div>`).join('')}<div class="g2 mt"><input id="mn${e.id}" placeholder="Treatment / observation" aria-label="Note" /><button class="btn sm ghost" data-a="md-note" data-id="${e.id}" type="button">Add note</button></div><div class="bar mt" style="margin-bottom:0"><button class="btn sm green" data-a="md-end" data-id="${e.id}" data-r="Recovered" type="button">✅ Recovered</button><button class="btn sm ghost" data-a="md-end" data-id="${e.id}" data-r="Died" type="button">Died</button><button class="btn sm ghost" data-a="md-end" data-id="${e.id}" data-r="Culled" type="button">Culled</button></div></div>`).join(''):'<div class="card center meta">No birds in the Med Bay.</div>')
+   +(C.length?`<div class="card"><h2 style="font-size:17px">Closed cases</h2>${C.map(e=>`<div class="vac"><span>${fdate(e.end)} · <b>${esc(e.fname)}</b> · ${e.n} ${esc(e.breed)}<br><span class="meta">${esc(e.why)}</span></span><span class="tag">${esc(e.st)}</span></div>`).join('')}</div>`:'')}
+function incomeUI(){const m=$('exMonth').value||'all',im=e=>m==='all'||e.date.slice(0,7)===m,I=F.inc.filter(im).sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id),ti=I.reduce((a,e)=>a+e.amt,0),te=F.exp.filter(im).reduce((a,e)=>a+e.amount,0),net=ti-te,tl=(v,s,c)=>`<div class="tile"><b${c?` style="color:${c}"`:''}>${v}</b><small>${s}</small></div>`;
+  $('incBody').innerHTML=`<div class="tiles">${tl(peso(ti),'income')}${tl(peso(te),'expenses')}${tl(peso(net),net<0?'loss':'profit',net<0?'var(--red)':'')}</div><div class="meta">For the month selected in the Expenses filter below.</div>`+(I.length?I.map(e=>`<div class="item"><div style="flex:1;min-width:0"><b>${esc(e.desc)}</b><div class="meta">${fdate(e.date)}${e.fname?' · '+esc(e.fname):''}${e.buyer?' · '+esc(e.buyer):''}</div></div><div class="right"><b style="color:var(--green)">${peso(e.amt)}</b><br><button class="lnk" data-a="in-del" data-id="${e.id}" type="button">Delete</button></div></div>`).join(''):'<div class="meta" style="text-align:center;padding:10px">No income in this period.</div>')}
+function initSel(){const o=opts(BREEDS)+NEW,p=opts(PURE())+NEW;$('afBreed').innerHTML=o;$('afRoo').innerHTML=p;$('afHen').innerHTML=p;$('icOrigin').innerHTML=opts(PARENT);$('icRoo').innerHTML='<option value="">Select breed...</option>'+opts(SIRE);$('icHen').innerHTML='<option value="">Select breed...</option>'+opts(SIRE)}
+document.addEventListener('change',e=>{const t=e.target;if(t.classList&&t.classList.contains('brs')&&t.value==='__new'){DLG={step:'nb',sel:t.id};dlgDraw();$('dlg').classList.add('open')}});
+
+/* ---- DAILY (caretaker) ---- */
+function daily(){const d=$('dDate').value||today(),a=actFlocks();let h='';
+  const inc=F.incs.filter(i=>i.status==='Incubating').sort((x,y)=>x.hatch.localeCompare(y.hatch));
+  if(inc.length)h+='<h2 style="font-size:17px">⚡ Incubator maintenance</h2>'+inc.map(i=>{const tl=diff(d,i.lockdown),th=diff(d,i.hatch);
+    const [c,t]=th<=0?['success','🐣 <b>Hatching now:</b> prepare the brooder and check hydration setups immediately!']:tl<=0?['danger','🚫 <b>LOCKDOWN PHASE:</b> stop turning eggs! Boost target humidity to 65–70% now.']:tl<=3?['warning',`⏳ <b>Lockdown approaching:</b> ${tl} days until turning stops.`]:['',`🔄 Standard routine: normal egg turning. ${th} days until hatch day.`];
+    return`<div class="card"><div class="row"><b>${esc(i.name)}</b><span class="pill">${i.eggs} eggs</span></div><div class="meta">Source: ${esc(i.origin)}</div><div class="al ${c}" style="margin:8px 0 0">${t}</div></div>`}).join('');
+  h+='<h2 style="font-size:17px;margin-top:6px">Active batches</h2>';
+  h+=a.length?a.map(f=>{const g=guide(f.hatch,f.birds),w=waterToday(f),lg=logOf(f.id,d),id=f.id,age=ageInfo(f.hatch).text,vp=(f.vaccines||[]).filter(v=>v.status==='Pending').sort((x,y)=>x.date.localeCompare(y.date)),ed=LE[id];
+    let c=`<details class="card dy" data-k="d${id}" ${(OPD['d'+id]!==undefined?OPD['d'+id]:!lg)?'open':''}><summary><div class="row"><h2 style="margin:0">${esc(f.name)}</h2><span class="pill">${n0(f.birds)} birds</span></div><div class="meta">${lg&&!ed?'✅ Logged':'⏳ Not logged yet'} · Age <b>${age}</b> · ${esc(f.breed)}</div></summary>
+     <div class="water">💧 Water Today: ${esc(w)}</div>${vp.length?`<div class="box" style="margin-top:6px"><b style="color:var(--red);font-size:13px">💉 Upcoming vaccine protocol</b>${vp.map(v=>`<div class="vac"><span>⏳ <b>${esc(v.name)}</b></span><span class="tag">${md(v.date)}</span></div>`).join('')}</div>`:''}
+     <div class="box"><b>📢 Instructions</b><div style="font-size:14px">${rations(f).map((r,_,z)=>`• ${r.type}${z.length>1?` (${r.n} birds)`:''}: AM <b>${n0(r.m)} g</b> · PM <b>${n0(r.a)} g</b> <span class="meta">(${r.per} g per bird)</span>`).join('<br>')}<br>• Hydration: <span class="tag" style="background:var(--gold);color:#2b1a0b">${esc(w)}</span></div></div>`;
+    if(lg&&!ed)c+=`<div class="al success" style="margin-top:8px">✅ Logged for ${md(d)}: ${lg.m?'AM ✓':'AM –'} · ${lg.a?'PM ✓':'PM –'} · ${lg.water?'Hydration ✓':'Hydration –'} · 🥚 ${lg.eggs}${lg.remarks?'<br>'+esc(lg.remarks):''}<div><button class="lnk" data-a="lg-edit" data-id="${id}" type="button">Edit</button><button class="lnk" data-a="lg-del" data-id="${lg.id}" type="button">Delete</button></div></div>`;
+    else c+=`<div class="box"><b>${ed?'Edit this log':'Execute and confirm duties'}</b>
+     <label class="ck2"><input type="checkbox" id="lm${id}" ${ed&&ed.m?'checked':''}> Morning ration served</label><label class="ck2"><input type="checkbox" id="la${id}" ${ed&&ed.a?'checked':''}> Afternoon ration served</label><label class="ck2"><input type="checkbox" id="lw${id}" ${ed&&ed.water?'checked':''}> Hydration / meds mixed</label>
+     <label>🥚 Eggs collected from this batch</label><input id="le${id}" type="number" min="0" value="${ed?ed.eggs:0}" style="font-size:20px;font-weight:800" /><label>Caretaker remarks / health observations</label><textarea id="lr${id}x" rows="2" placeholder="Any problems or abnormal bird behavior?">${ed?esc(ed.remarks):''}</textarea>
+     <div class="g2 mt"><button class="btn green" data-a="lg-save" data-id="${id}" type="button">${ed?'Save changes':'Submit log'}</button>${ed?`<button class="btn ghost" data-a="lg-cancel" data-id="${id}" type="button">Cancel</button>`:''}</div></div>`;
+    return c+'</details>'}).join(''):'<div class="card center meta">No active flocks logged in the system.</div>';
+  $('dailyBody').innerHTML=h}
+
+/* ---- HATCHERY ---- */
+function hatch(){const t=today(),act=F.incs.filter(i=>i.status==='Incubating').sort((a,b)=>a.hatch.localeCompare(b.hatch)),old=F.incs.filter(i=>i.status!=='Incubating').sort((a,b)=>b.start.localeCompare(a.start));
+  const card=i=>{const tl=diff(t,i.lockdown),th=diff(t,i.hatch);
+    return`<div class="card" style="border-left:5px solid ${th<=0?'#2e8b57':tl<=0?'#c0392b':'var(--gold)'}"><div class="row"><div><b style="font-size:18px">${esc(i.name)}</b><div class="meta">🧬 ${esc(i.origin)}</div></div><span class="pill">${i.eggs} eggs</span></div>
+     <div class="g2 mt" style="text-align:center"><div><div class="meta">Day 18 lockdown</div><b>${md(i.lockdown)}</b><div>${tl>0?`<span class="badge st-behind">${tl} days left</span>`:th>0?'<span class="badge st-well">LOCKDOWN ACTIVE</span>':''}</div></div>
+     <div><div class="meta">Day 21 hatch</div><b>${md(i.hatch)}</b><div>${th>0?`<span class="badge st-on">In ${th} days</span>`:'<span class="badge st-ahead">🐣 HATCHING DAY!</span>'}</div></div></div>
+     <div class="meta" style="text-align:right;margin-top:6px">Set date: ${i.start}</div>
+     <div class="g2 mt" style="align-items:end"><div><label for="hc${i.id}">Chicks hatched</label><input id="hc${i.id}" type="number" min="0" max="${i.eggs}" /></div><button class="btn green" data-a="ic-hatch" data-id="${i.id}" type="button">Mark hatched</button></div>
+     <div class="bar" style="margin:8px 0 0"><button class="lnk" data-a="ic-edit" data-id="${i.id}" type="button">Edit</button><button class="lnk" data-a="ic-fail" data-id="${i.id}" type="button">Mark failed</button><button class="lnk" data-a="ic-del" data-id="${i.id}" type="button">Delete</button></div></div>`};
+  $('hatchBody').innerHTML='<h2 style="font-size:17px">🥚 Active incubations</h2>'+(act.length?act.map(card).join(''):'<div class="card center meta">No eggs currently set in the incubator.</div>')
+   +(old.length?`<h2 style="font-size:17px">History</h2><div class="card">${old.map(i=>`<div class="vac"><span><b>${esc(i.name)}</b> · ${i.status}${i.status==='Hatched'?` · ${i.hatched}/${i.eggs} (${Math.round(i.hatched/i.eggs*100)}%)`:''}<br><span class="meta">${esc(i.origin)} · set ${i.start}</span></span><span>${i.status==='Hatched'&&!i.flockMade?`<button class="btn sm" data-a="ic-flock" data-id="${i.id}" type="button">+ Create flock</button>`:''}<button class="lnk" data-a="ic-del" data-id="${i.id}" type="button">Delete</button></span></div>`).join('')}</div>`:'')}
+
+/* ---- MONEY ---- */
+function money(){money0();incomeUI()}
+function money0(){
+  $('stockBody').innerHTML=FT.map((x,i)=>`<div class="item"><span><b>${x}</b><br><span class="meta">${kg1(F.stock[x])} kg in stock</span></span><span style="display:flex;gap:6px;align-items:center"><input id="st${i}" type="number" step="0.1" min="0" placeholder="kg" style="width:84px" aria-label="Set stock for ${x}" /><button class="btn sm ghost" data-a="st-set" data-i="${i}" type="button">Set</button></span></div>`).join('');
+  const ms=[...new Set(F.exp.concat(F.inc).map(e=>e.date.slice(0,7)))];ms.push(today().slice(0,7));const mo=[...new Set(ms)].sort().reverse(),cm=$('exMonth').value||today().slice(0,7);
+  $('exMonth').innerHTML='<option value="all">All time</option>'+mo.map(m=>`<option value="${m}">${new Date(U(m+'-01')).toLocaleDateString('en-PH',{month:'long',year:'numeric',timeZone:'UTC'})}</option>`).join('');$('exMonth').value=[...mo,'all'].includes(cm)?cm:mo[0];
+  const m=$('exMonth').value,fc=$('exFilter').value,l=F.exp.filter(e=>(m==='all'||e.date.slice(0,7)===m)&&(!fc||e.cat===fc)).sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id),by={};l.forEach(e=>by[e.cat]=(by[e.cat]||0)+e.amount);
+  $('exBody').innerHTML=(l.length?`<div class="meta" style="margin:8px 0"><b>${peso(l.reduce((s,e)=>s+e.amount,0))}</b> · ${Object.entries(by).map(([c,v])=>`${c} ${peso(v)}`).join(' · ')}</div>`:'')
+   +(l.length?l.map(e=>`<div class="item">${e.photo?`<img class="thumb" data-pid="${e.id}" alt="Receipt" />`:'<div class="thumb" style="display:grid;place-items:center">🧾</div>'}<div style="flex:1;min-width:0"><b>${esc(e.desc||e.cat)}</b><div class="meta"><span class="tag">${e.cat}</span> ${md(e.date)}${e.type?` · ${esc(e.type)} +${kg1(e.kg)} kg`:''}</div></div><div class="right"><b style="color:var(--green)">${peso(e.amount)}</b><br><button class="lnk" data-a="ex-edit" data-id="${e.id}" type="button">Edit</button><button class="lnk" data-a="ex-del" data-id="${e.id}" type="button">Delete</button></div></div>`).join(''):'<div class="meta" style="text-align:center;padding:14px">No expenses here yet.</div>')}
+
+function renderAll(){home();flocks();med();daily();hatch();money();hydrate()}
+function done(m){if(saveF()){renderAll();toast(m)}}
+function go(t){document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id==='p-'+t));document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));window.scrollTo(0,0)}
+document.querySelectorAll('#tabs button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.tab)));
+
+/* ---- actions ---- */
+const FLOCK_BREED=o=>o==='Crossbreed'||o.startsWith('Unknown')?'Mixed Breed':BREEDS.find(b=>o===b+' (Pure)')||(o.startsWith('Rhode')?BREEDS[0]:o.startsWith('Barred')?BREEDS[1]:BREEDS[2]);
+function resetInc(){editInc=null;['icName','icEggs'].forEach(i=>$(i).value='');$('icDate').value=today();$('icOrigin').selectedIndex=0;$('icMix').style.display='none';$('icTitle').textContent='Start an incubation batch';$('icSave').textContent='Set eggs in incubator'}
+function resetExp(){editExp=null;exPhoto='';['exAmt','exDesc','exKg'].forEach(i=>$(i).value='');$('exPhoto').value='';$('exPrev').style.display='none';$('exPhotoTxt').textContent='Tap to add a receipt photo (optional)';$('exDate').value=today();$('exCat').selectedIndex=0;$('exFeed').style.display='none';$('exTitle').textContent='Record an expense';$('exSave').textContent='Save expense';$('exCancel').style.display='none'}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t)return;const a=t.dataset.a,id=+t.dataset.id,x=+t.dataset.x,f=F.flocks.find(z=>z.id===id),v=k=>$(k+id).value;
+  switch(a){
+  case'fl-open':OP[t.dataset.k]=!OP[t.dataset.k];return flocks();
+  case'af-toggle':{const s=$('afForm').style;s.display=s.display==='none'?'block':'none';return}
+  case'af-save':{const n=$('afName').value.trim(),b=parseInt($('afBirds').value),mo=parseFloat($('afAge').value),pr=parseFloat($('afPrice').value)||0,src=$('afSrc').value,farm=$('afFarm').value.trim();let h=$('afHatch').value;if(!n||!(b>0)||!(h||mo>=0))return toast('Please fill in the name, bird count and hatch date or age.');
+    if(mo>=0)h=addD(today(),-Math.round(mo*30.4));const m=$('afBreed').value==='Mixed Breed',br=$('afBreed').value;if(br==='__new')return toast('Choose a breed first.');
+    const f={id:Date.now(),name:n,birds:b,breed:br,hatch:h,roo:m?$('afRoo').value:'N/A',hen:m?$('afHen').value:'N/A',status:'Active',liquids:[],vaccines:[],src,farm};subs(f);H(f,{type:'Added ('+src+')',n:b,breed:br,note:(farm?'From '+farm+'. ':'')+(mo>=0?'Age about '+mo+' months.':'')});F.flocks.push(f);
+    if(pr>0)F.exp.push({id:Date.now()+1,cat:'Birds',date:today(),amount:pr,desc:'Bought '+b+' '+br+(farm?' from '+farm:'')+' ('+n+')',photo:false,type:'',kg:0});
+    ['afName','afBirds','afAge','afPrice','afFarm'].forEach(i=>$(i).value='');$('afForm').style.display='none';return done('Flock added.')}
+  case'fl-save':{const m=v('fr')==='Mixed Breed',sb=subs(f);if(v('fr')==='__new'||v('fo')==='__new'||v('fe')==='__new')return toast('Choose a breed first.');Object.assign(f,{name:v('fn').trim()||f.name,hatch:v('fh')||f.hatch,status:v('fs')});if(sb.length===1)Object.assign(sb[0],{birds:parseInt(v('fb'))||0,breed:v('fr'),roo:m?v('fo'):'N/A',hen:m?v('fe'):'N/A'});sync(f);return done('Flock updated.')}
+  case'fl-del':return dlgOpen(id);
+  case'dlg-no':return dlgClose();
+  case'dlg-yes':if(!DLG||$('dlgYes').value.trim().toLowerCase()!=='yes')return toast('Type yes to continue.');DLG.step=2;return dlgDraw();
+  case'dlg-why':return dlgFinish(t.dataset.r);
+  case'dl-toggle':SHOWDEL=!SHOWDEL;return flocks();
+  case'lq-add':{const r=v('lr').trim(),n=v('ln').trim();if(!r||!n)return toast('Enter the day range and the liquid.');(f.liquids=f.liquids||[]).push({id:Date.now(),range:r,name:n});return done('Liquid entry added.')}
+  case'lq-del':f.liquids=f.liquids.filter(l=>l.id!==x);return done('Removed.');
+  case'vc-add':{const n=v('vn').trim(),d=v('vd');if(!n||!d)return toast('Enter the vaccine name and target date.');(f.vaccines=f.vaccines||[]).push({id:Date.now(),name:n,date:d,status:'Pending'});return done('Vaccine alarm set.')}
+  case'vc-done':{const z=f.vaccines.find(q=>q.id===x);z.status=z.status==='Pending'?'Administered':'Pending';return done('Vaccine updated.')}
+  case'vc-del':f.vaccines=f.vaccines.filter(q=>q.id!==x);return done('Removed.');
+  case'lg-edit':LE[id]=logOf(id,$('dDate').value||today());return daily();
+  case'lg-cancel':LE[id]=null;return daily();
+  case'lg-save':{const d=$('dDate').value||today(),rs=rations(f),m=$('lm'+id).checked,af=$('la'+id).checked,old=logOf(id,d);
+    if(old){refund(old);F.logs=F.logs.filter(l=>l!==old)}
+    const mg=m?rs.reduce((a,r)=>a+r.m,0):0,ag=af?rs.reduce((a,r)=>a+r.a,0):0,parts=[];
+    rs.forEach(r=>{const k=((m?r.m:0)+(af?r.a:0))/1000;if(k>0){const q=Math.min(F.stock[r.type],k);F.stock[r.type]-=q;parts.push({ft:r.type,ded:q})}});
+    const ded=parts.reduce((a,p)=>a+p.ded,0),l={id:Date.now(),flockId:id,date:d,m,a:af,mg,ag,water:$('lw'+id).checked,eggs:parseInt($('le'+id).value)||0,remarks:$('lr'+id+'x').value.trim(),ft:parts[0]?parts[0].ft:'',ded,parts};
+    F.logs.push(l);LE[id]=null;return done('Log saved'+(ded?` · ${kg1(ded)} kg taken from stock`:'')+'.')}
+  case'lg-del':{if(!t.classList.contains('sure'))return twoTap(t,'Delete');const l=F.logs.find(q=>q.id===id);if(l)refund(l);F.logs=F.logs.filter(q=>q.id!==id);return done('Log deleted. Feed returned to stock.')}
+  case'ic-toggle':{const s=$('icForm').style;s.display=s.display==='none'?'block':'none';return}
+  case'ic-cancel':resetInc();$('icForm').style.display='none';return;
+  case'ic-save':{const n=$('icName').value.trim(),eg=parseInt($('icEggs').value),s=$('icDate').value;let o=$('icOrigin').value;if(!n||!(eg>0)||!s)return toast('Please fill in the batch name, egg count and set date.');
+    if(o==='Crossbreed'){if(!$('icRoo').value||!$('icHen').value)return toast('Choose the sire and dam.');o=`Mix (${$('icRoo').value} Roo x ${$('icHen').value} Hen)`}
+    const rec={name:n,origin:o,eggs:eg,start:s,lockdown:addD(s,18),hatch:addD(s,21)};
+    if(editInc)Object.assign(F.incs.find(z=>z.id===editInc),rec);else F.incs.push(Object.assign({id:Date.now(),status:'Incubating',hatched:0,flockMade:false},rec));
+    resetInc();$('icForm').style.display='none';return done('Batch saved. Lockdown and hatch dates calculated.')}
+  case'ic-edit':{const i=F.incs.find(z=>z.id===id);editInc=id;$('icForm').style.display='block';$('icName').value=i.name;$('icEggs').value=i.eggs;$('icDate').value=i.start;
+    const mx=i.origin.match(/^Mix \((.+) Roo x (.+) Hen\)$/);$('icOrigin').value=mx?'Crossbreed':(PARENT.includes(i.origin)?i.origin:PARENT[4]);$('icMix').style.display=mx?'grid':'none';if(mx){$('icRoo').value=mx[1];$('icHen').value=mx[2]}
+    $('icTitle').textContent='Edit incubation batch';$('icSave').textContent='Save changes';$('icForm').scrollIntoView({behavior:'smooth'});return}
+  case'ic-hatch':{const i=F.incs.find(z=>z.id===id),n=parseInt($('hc'+id).value);if(!(n>=0&&n<=i.eggs))return toast('Enter how many chicks hatched (0 to '+i.eggs+').');i.status='Hatched';i.hatched=n;return done('Marked hatched. You can now create a flock from it.')}
+  case'ic-fail':F.incs.find(z=>z.id===id).status='Failed';return done('Marked failed.');
+  case'ic-del':if(!t.classList.contains('sure'))return twoTap(t,'Delete');F.incs=F.incs.filter(z=>z.id!==id);return done('Batch deleted.');
+  case'ic-flock':{const i=F.incs.find(z=>z.id===id),mx=i.origin.match(/^Mix \((.+) Roo x (.+) Hen\)$/),br=FLOCK_BREED(i.origin);
+    F.flocks.push({id:Date.now(),name:i.name,birds:i.hatched||i.eggs,breed:br,hatch:i.hatch,roo:mx?SIREFULL[mx[1]]||BREEDS[3]:'N/A',hen:mx?SIREFULL[mx[2]]||BREEDS[3]:'N/A',status:'Active',liquids:[],vaccines:[]});i.flockMade=true;return done('Flock created from this batch. Find it in Flocks.')}
+  case'st-set':{const i=+t.dataset.i,n=parseFloat($('st'+i).value);if(!(n>=0))return toast('Enter the stock in kg.');F.stock[FT[i]]=n;return done('Stock updated.')}
+  case'ex-save':{const c=$('exCat').value,amt=parseFloat($('exAmt').value),d=$('exDate').value;if(!(amt>=0)||!d||$('exAmt').value==='')return toast('Please enter the amount and date.');
+    let type='',kg=0;if(c==='Feed'){type=$('exType').value;kg=parseFloat($('exKg').value)||0;if(!type||!(kg>0))return toast('Choose the feed and enter its weight in kg.')}
+    const ph=exPhoto;let id2;
+    if(editExp){const o=F.exp.find(z=>z.id===editExp);if(o.type)F.stock[o.type]=Math.max(0,F.stock[o.type]-o.kg);Object.assign(o,{cat:c,amount:amt,date:d,desc:$('exDesc').value.trim(),type,kg});if(ph)o.photo=true;id2=o.id}
+    else{id2=Date.now();F.exp.push({id:id2,cat:c,amount:amt,date:d,desc:$('exDesc').value.trim(),type,kg,photo:!!ph})}
+    if(type)F.stock[type]+=kg;if(ph)idb('readwrite',s=>s.put(ph,id2)).catch(()=>toast('The photo could not be saved.'));
+    try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(z){}
+    const w=editExp;resetExp();return done(w?'Expense updated.':'Expense saved'+(type?` · +${kg1(kg)} kg to ${type}`:'')+'.')}
+  case'ex-cancel':return resetExp();
+  case'ex-edit':{const o=F.exp.find(z=>z.id===id);editExp=id;exPhoto='';$('exCat').value=o.cat;$('exFeed').style.display=o.cat==='Feed'?'grid':'none';$('exType').value=o.type||FT[0];$('exKg').value=o.kg||'';$('exAmt').value=o.amount;$('exDate').value=o.date;$('exDesc').value=o.desc||'';
+    $('exPrev').style.display='none';$('exPhotoTxt').textContent=o.photo?'Photo kept (tap to replace)':'Tap to add a receipt photo (optional)';if(o.photo)getPhoto(id).then(u=>{if(u){$('exPrev').src=u;$('exPrev').style.display='block'}});
+    $('exTitle').textContent='Edit expense';$('exSave').textContent='Save changes';$('exCancel').style.display='block';$('exTitle').scrollIntoView({behavior:'smooth'});return}
+  case'ex-del':{if(!t.classList.contains('sure'))return twoTap(t,'Delete');const o=F.exp.find(z=>z.id===id);if(o&&o.type)F.stock[o.type]=Math.max(0,F.stock[o.type]-o.kg);F.exp=F.exp.filter(z=>z.id!==id);idb('readwrite',s=>s.delete(id)).catch(()=>{});return done('Expense deleted.')}
+  case'sx-save':{const sb=subs(f).find(q=>q.id===x),m=parseInt($('sm'+id+'_'+x).value)||0,w=parseInt($('sf'+id+'_'+x).value)||0;if(m<0||w<0||m+w>sb.birds)return toast('Males plus females cannot exceed '+sb.birds+'.');sb.m=m;sb.f=w;H(f,{type:'Sexed',breed:sb.breed,note:'♂ '+m+' · ♀ '+w+' · unsexed '+(sb.birds-m-w)});return done('Sexing saved.')}
+  case'sp-go':{const sb=subs(f).find(q=>q.id==v('sp')),n=parseInt(v('spn')),sex=v('spx'),br=v('spb');if(!sb||!br||br==='__new'||br===sb.breed)return toast('Pick a different breed to move the birds into.');if(!take(sb,n,sex))return;put(f,br,n,sex);sync(f);H(f,{type:'Split',n,sex,breed:br,note:'from '+sb.breed});return done(n+' bird/s moved to '+br+'.')}
+  case'rm-go':{const sb=subs(f).find(q=>q.id==v('rs')),n=parseInt(v('rn')),sex=v('rx'),why=v('rw'),pr=parseFloat(v('rp'))||0,d=v('rd')||today(),by=v('rb').trim();if(!sb||!take(sb,n,sex))return;const br=sb.breed;sync(f);
+    H(f,{type:why,n,sex,breed:br,amt:why==='Sold'?pr:0,date:d,note:by?'Buyer: '+by:''});if(why==='Sold'&&pr>0)F.inc.push({id:Date.now(),date:d,amt:pr,desc:'Sold '+n+' '+br,flockId:f.id,fname:f.name,n,buyer:by});
+    return done(n+' bird/s removed ('+why+').'+(f.birds===0?' The flock now has 0 birds; use Delete flock to archive it.':''))}
+  case'mb-go':{const sb=subs(f).find(q=>q.id==v('ms')),n=parseInt(v('mq')),sex=v('mx'),why=v('mw').trim();if(!sb||!why)return toast('Describe the symptoms or reason.');if(!take(sb,n,sex))return;F.med.push({id:Date.now(),flockId:f.id,fname:f.name,breed:sb.breed,n,sex,why,on:today(),notes:[],st:'Active'});sync(f);H(f,{type:'Med Bay',n,sex,breed:sb.breed,note:why});return done(n+' bird/s moved to the Med Bay.')}
+  case'md-note':{const e=F.med.find(z=>z.id===id),tx=$('mn'+id).value.trim();if(!tx)return toast('Type a note first.');e.notes.push({d:today(),t:tx});return done('Note added.')}
+  case'md-end':{const e=F.med.find(z=>z.id===id),r=t.dataset.r;if(r!=='Recovered'&&!t.classList.contains('sure'))return twoTap(t,r);const fl=F.flocks.find(z=>z.id===e.flockId);
+    if(r==='Recovered'){if(!fl)return toast('That flock was deleted, so the birds cannot return to it.');put(fl,e.breed,e.n,e.sex);sync(fl)}if(fl)H(fl,{type:r==='Recovered'?'Back from Med Bay':r+' (Med Bay)',n:e.n,sex:e.sex,breed:e.breed});e.st=r;e.end=today();return done('Case closed: '+r+'.')}
+  case'in-add':{const am=parseFloat($('inAmt').value),d=$('inDate').value;if(!(am>0)||!d)return toast('Enter the amount and date.');F.inc.push({id:Date.now(),date:d,amt:am,desc:$('inDesc').value.trim()||'Income',flockId:0,fname:'',n:0,buyer:''});$('inAmt').value='';$('inDesc').value='';return done('Income recorded.')}
+  case'in-del':if(!t.classList.contains('sure'))return twoTap(t,'Delete');F.inc=F.inc.filter(z=>z.id!==id);return done('Income removed.');
+  case'nb-no':{const e=DLG&&$(DLG.sel);if(e)e.selectedIndex=0;return dlgClose()}
+  case'nb-ok':{const n=$('nbName').value.trim(),sel=DLG.sel;if(!n)return toast('Type the breed name.');if(BREEDS.some(b=>b.toLowerCase()===n.toLowerCase()))return toast('That breed already exists.');F.breeds.push(n);addBreed(n);dlgClose();initSel();const e=$(sel);done('Breed added.');if(e)e.value=n;return}
+  case'fd-save':{const rd=k=>{const t=$('ft'+k).value,g=$('fg'+k).value,o={type:t==='auto'?'':t,g:g===''?null:parseFloat(g)};return o.g!==null&&!(o.g>=0)?null:o},ss=subs(f),a=rd(id),r=ss.length>1?ss.map(x=>rd(id+'_'+x.id)):[];if(!a||r.includes(null))return toast('Grams per bird must be 0 or more.');
+    f.feed=a;if(ss.length>1)ss.forEach((x,i)=>x.feed=r[i]);H(f,{type:'Feed changed',note:[a].concat(r).some(o=>o.type||o.g!=null)?'Custom feed settings saved':'Automatic feeding'});return done('Feed settings saved.')}
+  case'fd-reset':f.feed=null;subs(f).forEach(x=>x.feed=null);H(f,{type:'Feed reset',note:'Back to the automatic guide'});return done('Back to automatic feeding.')
+  case'backup':return backup();case'restore':return $('rsf').click()}});
+document.addEventListener('click',e=>{const th=e.target.closest('img.thumb[data-pid]');if(th)getPhoto(+th.dataset.pid).then(u=>{if(u){$('view').firstElementChild.src=u;$('view').style.display='grid'}});if(e.target.closest('#view'))$('view').style.display='none'});
+$('afBreed').addEventListener('change',()=>$('afMix').style.display=$('afBreed').value==='Mixed Breed'?'grid':'none');
+$('icOrigin').addEventListener('change',()=>$('icMix').style.display=$('icOrigin').value==='Crossbreed'?'grid':'none');
+$('exCat').addEventListener('change',()=>$('exFeed').style.display=$('exCat').value==='Feed'?'grid':'none');
+$('dDate').addEventListener('change',()=>{Object.keys(LE).forEach(k=>LE[k]=null);daily()});
+['exMonth','exFilter'].forEach(i=>$(i).addEventListener('change',money));
+$('exPhoto').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();
+  r.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,800/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);exPhoto=c.toDataURL('image/jpeg',.65);$('exPrev').src=exPhoto;$('exPrev').style.display='block';$('exPhotoTxt').textContent='Photo added (tap to change)'};im.onerror=()=>toast('That file is not a readable image.');im.src=r.result};r.readAsDataURL(f)});
+
+/* ---- backup / restore (farm + broilers + receipt photos) ---- */
+async function backup(){const photos={};for(const x of F.exp)if(x.photo){const u=await getPhoto(x.id);if(u)photos[x.id]=u}
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'kakha-hub',v:1,farm:F,broilers:BR.get(),photos})],{type:'application/json'}));a.download='project-kakha-backup-'+today()+'.json';document.body.appendChild(a);a.click();a.remove();toast('Backup downloaded.')}
+$('rsf').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();
+  r.onload=async()=>{try{const d=JSON.parse(r.result);if(d.app!=='kakha-hub'||!d.farm)throw 0;let n=0;
+    const mg=(k)=>(d.farm[k]||[]).forEach(x=>{if(!F[k].some(y=>y.id===x.id)){F[k].push(x);n++}});['flocks','logs','incs','exp','deleted','inc','med'].forEach(mg);(d.farm.breeds||[]).forEach(b=>{if(!F.breeds.includes(b)){F.breeds.push(b);addBreed(b)}});initSel();
+    FT.forEach(t=>{if(!F.stock[t]&&d.farm.stock&&d.farm.stock[t])F.stock[t]=d.farm.stock[t]});
+    for(const id in d.photos||{})await idb('readwrite',s=>s.put(d.photos[id],Number(id)));
+    if(d.broilers){const cur=BR.get();(d.broilers.batches||[]).forEach(b=>{if(!cur.batches.some(y=>y.id===b.id))cur.batches.push(b)});if(!cur.sel&&cur.batches.length)cur.sel=cur.batches[0].id;BR.set(cur)}
+    done('Restored '+n+' records.')}catch(x){toast('That file is not a Project Kakha backup.')}};r.readAsText(f);e.target.value=''});
+
+/* ---- init ---- */
+initSel();
+$('exCat').innerHTML=opts(ECAT);$('exType').innerHTML=opts(FT);$('exFilter').innerHTML='<option value="">All categories</option>'+opts(ECAT);
+$('afHatch').value=today();$('inDate').value=today();$('dDate').value=today();$('icDate').value=today();$('exDate').value=today();
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+renderAll();
+
+</script>
+</body>
+</html>
